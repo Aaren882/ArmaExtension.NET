@@ -1,0 +1,10 @@
+.cmake
+*.pdb
+*.nupkg
+
+*.pbo
+.hemttout
+hemtt
+hemtt.exe
+*.biprivatekey
+*.hemttprivatekey

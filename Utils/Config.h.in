@@ -1,0 +1,4 @@
+#pragma once
+
+#define PROJECT_STR "@PROJECT_NAME@ @PROJECT_VERSION@"
+#define VERSION_STR "@PROJECT_VERSION@"

@@ -1,0 +1,38 @@
+#pragma once
+#include <cstdint>
+#ifdef _WIN32
+#include <windows.h> // GetModuleHandle, GetProcAddress
+#else // Linux
+#include <dlfcn.h> // dlopen, dlclose, dlsym
+#endif
+
+#ifdef _WIN32
+#define DLLEXPORT __declspec (dllexport)
+#define CALL_CONVENTION
+
+#else // Linux
+
+#if __GNUC__ >= 4
+#define DLLEXPORT __attribute__ ((visibility ("default")))
+#else
+#define DLLEXPORT __attribute__((dllexport))
+#endif
+
+#define CALL_CONVENTION
+#endif
+
+extern "C"
+{
+	// Tools
+	void CALL_CONVENTION Version(char* output, unsigned int outputSize);
+	const void* CALL_CONVENTION FindRVFunction(const char *name);
+
+	//- RV FeatureFlags
+	DLLEXPORT uint64_t RVExtensionFeatureFlags = 0;
+	uint64_t CALL_CONVENTION GetRVExtensionFeatureFlags() {
+		return RVExtensionFeatureFlags;
+	}
+	void CALL_CONVENTION SetRVExtensionFeatureFlags(uint64_t value) {
+		RVExtensionFeatureFlags = value;
+	}
+}

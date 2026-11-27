@@ -1,0 +1,39 @@
+<Project>
+  <PropertyGroup>
+    <LinkLib Condition="'$(IsWindows)' == 'true'">$(MSBuildProjectDirectory)/../dist/release/Utils.lib</LinkLib>
+    <LinkLib Condition="'$(IsLinux)' == 'true'">$(MSBuildProjectDirectory)/../dist/release</LinkLib>
+    <LinkLibFull Condition="'$(LinkLib)' != ''">$([System.IO.Path]::GetFullPath('$(LinkLib)'))</LinkLibFull>
+  </PropertyGroup>
+  
+  <!-- <ItemGroup Condition="'$(IsWindows)' == 'true' or '$(RuntimeIdentifier)' == 'win-x64'">
+    <DirectPInvoke Include="Utils" />
+    <NativeLibrary Include="$(LinkLibFull)" />
+    <LinkerArg Include="/WHOLEARCHIVE:Utils.lib" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(IsLinux)' == 'true' or '$(RuntimeIdentifier)' == 'linux-x64'">
+    <DirectPInvoke Include="Utils" />
+    <LinkerArg Include="-L&quot;$(LinkLibFull)&quot;" />
+    <LinkerArg Include="-lUtils" />
+  </ItemGroup> -->
+
+  <ItemGroup Condition="'$(IsWindows)' == 'true'">
+    <DirectPInvoke Include="Utils" />
+    <NativeLibrary Include="$(LinkLibFull)" />
+    <LinkerArg Include="/WHOLEARCHIVE:Utils.lib" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(IsLinux)' == 'true'">
+    <DirectPInvoke Include="Utils" />
+    <LinkerArg Include="-L&quot;$(LinkLibFull)&quot;" />
+    <LinkerArg Include="-Wl,--whole-archive -lUtils -Wl,--no-whole-archive" />
+  </ItemGroup>
+
+  <!-- Link external .lib -->
+  <Target Name="PrintBuildDetails" BeforeTargets="BeforeBuild">
+    <Message Importance="high" Text="================[📑 AOT Linker Target]==============" />
+    <Message Importance="high" Text="[🔗 Link] RuntimeIdentifier: $(RuntimeIdentifier)" />
+    <Message Importance="high" Text="[🔗 Link] Lib Full Path: $(LinkLibFull)" />
+    <Error Text="❌ Cannot find C++ static library file/directory: $(LinkLibFull)." Condition="!Exists('$(LinkLibFull)')" />
+    <Message Importance="high" Text="====================================================" />
+  </Target>
+</Project>

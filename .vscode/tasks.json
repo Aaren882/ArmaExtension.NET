@@ -1,0 +1,81 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+          "label": "Build hemtt",
+          "type": "shell",
+          "command": "hemtt build",
+          "problemMatcher": [],
+          "group": {
+            "kind": "build",
+            "isDefault": true
+          }
+        },
+        {
+          "label": "Pack nuget Package",
+          "command": "dotnet",
+          "type": "process",
+          "args": [
+            "pack",
+            "${workspaceFolder}/src/ArmaExtensionTool/ArmaExtensionTool.csproj",
+            "-c", "Release", //- Configuration
+            "-o", ".",
+            "-v", "detailed"
+          ],
+          "problemMatcher": "$msCompile"
+        },
+        {
+          "label": "Restore nuget Package",
+          "command": "dotnet",
+          "type": "process",
+          "args": [
+            "restore",
+            "${workspaceFolder}/src/ArmaExtensionTool/ArmaExtensionTool.csproj",
+            "-v", "detailed"
+          ],
+          "problemMatcher": "$msCompile"
+        },
+        {
+          "label": "Restore nuget Package (no-cache)",
+          "command": "dotnet",
+          "type": "process",
+          "args": [
+            "restore",
+            "${workspaceFolder}/src/ArmaExtensionTool/ArmaExtensionTool.csproj",
+            "--no-cache",
+            "-v", "detailed"
+          ],
+          "problemMatcher": "$msCompile"
+        },
+        {
+          "label": "Build Example",
+          "command": "dotnet",
+          "type": "process",
+          "args": [
+            "publish",
+            "${workspaceFolder}/src/Example/Example.csproj",
+            "-c", "Release", //- Configuration
+            "-r", "win-x64", //- RID
+            "-o", ".", //- Output
+            "-v", "detailed",
+            "--self-contained"
+          ],
+          "problemMatcher": "$msCompile"
+        },
+        {
+          "label": "Build ArmaExtensionTool",
+          "command": "dotnet",
+          "type": "process",
+          "args": [
+            "publish",
+            "${workspaceFolder}/src/ArmaExtensionTool/ArmaExtensionTool.csproj",
+            "-c", "Release", //- Configuration
+            "-r", "win-x64", //- RID
+            "-o", ".", //- Output
+            "-v", "detailed",
+            "--self-contained"
+          ],
+          "problemMatcher": "$msCompile"
+        }
+    ]
+}

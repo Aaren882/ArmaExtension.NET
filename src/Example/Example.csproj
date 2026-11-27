@@ -1,0 +1,68 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <PublishAot>true</PublishAot>
+    <IsAotCompatible>true</IsAotCompatible>
+    <SelfContained>true</SelfContained>
+    
+    <Platforms>x64</Platforms>
+    <NativeLib>Shared</NativeLib>
+
+    <AssemblyName>$([System.String]::Copy('$(MSBuildProjectName)_x64').ToLower())</AssemblyName>
+    <Version>26.11.0</Version>
+    <AssemblyVersion>$(Version)</AssemblyVersion>
+    <FileVersion>$(Version)</FileVersion>
+    <DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
+    <EmbedUntrackedSources>false</EmbedUntrackedSources>
+    <StripSymbols>true</StripSymbols>
+    <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
+    <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
+
+    <!-- <AllowUnsafeBlocks>true</AllowUnsafeBlocks> -->
+
+    <!-- Create Generated files in "./obj/(release or debug)/generated/.net9/..." -->
+    <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+
+    <!-- Get OS Platform -->
+    <IsWindows>$([System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform($([System.Runtime.InteropServices.OSPlatform]::Windows)))</IsWindows>
+    <IsLinux>$([System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform($([System.Runtime.InteropServices.OSPlatform]::Linux)))</IsLinux>
+
+    <!-- Define Platform constants -->
+    <DefineConstants Condition="'$(IsWindows)' == 'true'">$(DefineConstants);WINDOWS</DefineConstants>
+    <DefineConstants Condition="'$(IsLinux)' == 'true'">$(DefineConstants);LINUX</DefineConstants>
+  </PropertyGroup>
+
+  <!-- Mapping for Linux -->
+  <ItemGroup Condition="'$(IsLinux)' == 'true'">
+    <LinkerArg Include="-Wl,--version-script=$(MSBuildProjectDirectory)/exports.map" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(IsLinux)' == 'true'">
+    <LinkerFlavor>lld</LinkerFlavor>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x64' ">
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x64' ">
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- <PackageReference Include="ArmaExtensionTool" /> -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+    <PackageReference Include="ZLogger" />
+
+    <!-- <ProjectReference Include="..\ArmaExtensionTool.Logger\ArmaExtensionTool.Logger.csproj" /> -->
+  </ItemGroup>
+
+  <!-- Local Dev Only -->
+  <ItemGroup>
+    <ProjectReference Include="..\ArmaExtensionTool\ArmaExtensionTool.csproj" />
+    <ProjectReference Include="..\ArmaExtensionTool.Generator\ArmaExtensionTool.Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <Import Project="..\ArmaExtensionTool\buildTransitive\ArmaExtensionTool.targets" />
+</Project>

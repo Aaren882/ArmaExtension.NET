@@ -1,0 +1,19 @@
+name = "Arma3 Extension Tool"
+author = "Aaren"
+prefix = "aet"
+mainprefix = "z"
+
+[version]
+major = 1
+minor = 0
+patch = 0
+build = 0
+git_hash = 0
+
+[files]
+include = [
+  "*.dll",
+  "*.so",
+  "AUTHORS.txt",
+  "LICENSE"
+]
