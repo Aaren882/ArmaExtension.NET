@@ -12,9 +12,7 @@
     <NativeLib>Shared</NativeLib>
 
     <AssemblyName>$([System.String]::Copy('$(MSBuildProjectName)_x64').ToLower())</AssemblyName>
-    <Version>26.11.0</Version>
-    <AssemblyVersion>$(Version)</AssemblyVersion>
-    <FileVersion>$(Version)</FileVersion>
+    <Version>26.0.0</Version>
     <DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
     <EmbedUntrackedSources>false</EmbedUntrackedSources>
     <StripSymbols>true</StripSymbols>
@@ -55,8 +53,6 @@
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
     <PackageReference Include="Microsoft.Extensions.Logging" />
     <PackageReference Include="ZLogger" />
-
-    <!-- <ProjectReference Include="..\ArmaExtensionTool.Logger\ArmaExtensionTool.Logger.csproj" /> -->
   </ItemGroup>
 
   <!-- Local Dev Only -->

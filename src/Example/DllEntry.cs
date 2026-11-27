@@ -10,7 +10,7 @@ namespace Example;
 //- Exports DLL Entry -//
 public class DllEntry : IRVRuntimeStarter
 {
-    //- #NOTE - Don't get Version from assembly antivirus may start bitching you.
+    //- #NOTE - Don't get Version from assembly, Antivirus may start bitching you.
     // private readonly string _version = typeof(DllEntry).Assembly
     //     .GetCustomAttribute<AssemblyInformationalVersionAttribute>()!
     //     .InformationalVersion;
@@ -40,8 +40,12 @@ public class DllEntry : IRVRuntimeStarter
         if (!method.HasOutput)
             return method.Fail("Output buffer is null");
 
-        // string version = RVRuntime<DllEntry>.Version;
-        return method.Ok();
+        //- Print your Version
+        var version = RVRuntime<DllEntry>.Version;
+        return method.Ok(version);
+
+        //- or just print <Version> from .csproj
+        // return method.Ok();
     }
 
     [ArmaExport(RVExport.RVExtensionRegisterCallback)]
