@@ -24,8 +24,7 @@
 
   <ItemGroup Condition="'$(IsLinux)' == 'true'">
     <DirectPInvoke Include="Utils" />
-    <LinkerArg Include="-L&quot;$(LinkLibFull)&quot;" />
-    <LinkerArg Include="-Wl,--whole-archive -lUtils -Wl,--no-whole-archive" />
+    <LinkerArg Include="-Wl,--whole-archive &quot;$(LinkLibFull)&quot; -Wl,--no-whole-archive" />
   </ItemGroup>
 
   <!-- Link external .lib -->

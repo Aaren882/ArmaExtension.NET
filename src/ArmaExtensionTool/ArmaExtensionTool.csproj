@@ -45,8 +45,8 @@
   <ItemGroup>
     <None Include="buildTransitive\ArmaExtensionTool.targets" Pack="true" PackagePath="buildTransitive\" />
 
-    <!-- <None Include="$(MSBuildProjectDirectory)/../dist/release/Utils.lib" Pack="true" PackagePath="runtimes\win-x64\release\" /> -->
-    <!-- <None Include="$(MSBuildProjectDirectory)/../dist/release/Utils.a" Pack="true" PackagePath="runtimes\linux-x64\release\" /> -->
+    <None Include="$(MSBuildProjectDirectory)/../dist/release/Utils.lib" Pack="true" PackagePath="runtimes\win-x64\release\" />
+    <None Include="$(MSBuildProjectDirectory)/../dist/release/libUtils.a" Pack="true" PackagePath="runtimes\linux-x64\release\" />
   </ItemGroup>
   
   <!-- Include Generator -->
