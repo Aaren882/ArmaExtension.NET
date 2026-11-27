@@ -56,9 +56,9 @@
             "${workspaceFolder}/src/Example/Example.csproj",
             "-c", "Release", //- Configuration
             "-r", "win-x64", //- RID
-            "-o", ".", //- Output
             "-v", "detailed",
-            "--self-contained"
+            "--self-contained",
+            "-p:", "PublishDir=../../"
           ],
           "problemMatcher": "$msCompile"
         },
