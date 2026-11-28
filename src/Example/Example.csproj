@@ -41,13 +41,6 @@
     <LinkerFlavor>lld</LinkerFlavor>
   </PropertyGroup>
 
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x64' ">
-    <DebugType>embedded</DebugType>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x64' ">
-    <DebugType>embedded</DebugType>
-  </PropertyGroup>
-
   <ItemGroup>
     <!-- <PackageReference Include="ArmaExtension.NET" /> -->
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />

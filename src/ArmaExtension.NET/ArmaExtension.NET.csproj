@@ -66,14 +66,6 @@
     <Message Importance="high" Text="[🏠 Platform] $(Configuration) | $(Platforms)" />
   </Target>
 
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x64' ">
-    <DefineConstants>TRACE</DefineConstants>
-    <DebugType>embedded</DebugType>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x64' ">
-    <DebugType>embedded</DebugType>
-  </PropertyGroup>
-
   <!-- Link external .lib -->
   <!-- <ItemGroup Condition="'$(IsWindows)' == 'true' or '$(RuntimeIdentifier)' == 'win-x64'">
     <DirectPInvoke Include="Utils" />
