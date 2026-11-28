@@ -1,5 +1,5 @@
-using ArmaExtensionTool.RV;
-using ArmaExtensionTool.Service;
+using ArmaExtension.NET.RV;
+using ArmaExtension.NET.Service;
 using Example.Service;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;

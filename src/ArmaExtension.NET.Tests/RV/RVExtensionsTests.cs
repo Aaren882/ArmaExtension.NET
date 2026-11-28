@@ -2,9 +2,9 @@ using System.Text;
 using Xunit;
 using AwesomeAssertions;
 using Microsoft.Extensions.Logging;
-using static ArmaExtensionTool.RVRuntime;
+using static ArmaExtension.NET.RVRuntime;
 
-namespace ArmaExtensionTool.RV.Tests;
+namespace ArmaExtension.NET.RV.Tests;
 
 public class RVExtensionsTests
 {

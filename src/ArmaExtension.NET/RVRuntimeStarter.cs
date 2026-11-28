@@ -1,8 +1,8 @@
-using ArmaExtensionTool.RV;
+using ArmaExtension.NET.RV;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
-namespace ArmaExtensionTool;
+namespace ArmaExtension.NET;
 
 public interface IRVRuntimeStarter
 {

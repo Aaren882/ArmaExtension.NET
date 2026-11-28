@@ -49,7 +49,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- <PackageReference Include="ArmaExtensionTool" /> -->
+    <!-- <PackageReference Include="ArmaExtension.NET" /> -->
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
     <PackageReference Include="Microsoft.Extensions.Logging" />
     <PackageReference Include="ZLogger" />
@@ -57,8 +57,8 @@
 
   <!-- Local Dev Only -->
   <ItemGroup>
-    <ProjectReference Include="..\ArmaExtensionTool\ArmaExtensionTool.csproj" />
-    <ProjectReference Include="..\ArmaExtensionTool.Generator\ArmaExtensionTool.Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\ArmaExtension.NET\ArmaExtension.NET.csproj" />
+    <ProjectReference Include="..\ArmaExtension.NET.Generator\ArmaExtension.NET.Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
   </ItemGroup>
-  <Import Project="..\ArmaExtensionTool\buildTransitive\ArmaExtensionTool.targets" />
+  <Import Project="..\ArmaExtension.NET\buildTransitive\ArmaExtension.NET.targets" />
 </Project>

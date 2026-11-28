@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using Microsoft.Extensions.Logging;
 
-namespace ArmaExtensionTool.RV;
+namespace ArmaExtension.NET.RV;
 
 public readonly record struct RVResult
 {

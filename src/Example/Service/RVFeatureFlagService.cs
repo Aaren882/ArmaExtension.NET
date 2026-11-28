@@ -1,6 +1,6 @@
-using ArmaExtensionTool;
-using ArmaExtensionTool.RV;
-using ArmaExtensionTool.Service;
+using ArmaExtension.NET;
+using ArmaExtension.NET.RV;
+using ArmaExtension.NET.Service;
 using Microsoft.Extensions.Logging;
 
 namespace Example.Service;

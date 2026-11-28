@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace ArmaExtensionTool.Helpers;
+namespace ArmaExtension.NET.Helpers;
 
 public readonly ref struct OutputBuilder(nint OutputPtr, int OutputSize)
 {

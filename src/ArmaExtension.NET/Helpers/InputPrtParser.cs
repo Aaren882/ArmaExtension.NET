@@ -1,4 +1,4 @@
-namespace ArmaExtensionTool.Helpers;
+namespace ArmaExtension.NET.Helpers;
 
 public readonly ref struct InputPtrParser(nint InputPtr)
 {

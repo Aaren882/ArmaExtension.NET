@@ -1,7 +1,7 @@
-using ArmaExtensionTool;
-using ArmaExtensionTool.Interop;
-using ArmaExtensionTool.RV;
-using ArmaExtensionTool.Service;
+using ArmaExtension.NET;
+using ArmaExtension.NET.Interop;
+using ArmaExtension.NET.RV;
+using ArmaExtension.NET.Service;
 using Example.Service;
 using Microsoft.Extensions.DependencyInjection;
 

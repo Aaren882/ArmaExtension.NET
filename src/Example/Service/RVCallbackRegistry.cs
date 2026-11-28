@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
-using ArmaExtensionTool.RV;
-using ArmaExtensionTool.Service;
+using ArmaExtension.NET.RV;
+using ArmaExtension.NET.Service;
 
 namespace Example.Service;
 

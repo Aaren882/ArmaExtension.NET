@@ -1,7 +1,7 @@
 <Solution>
   <Project Path="Main/Main.csproj" />
-  <Project Path="ArmaExtensionTool.Generator/ArmaExtensionTool.Generator.csproj" />
-  <Project Path="ArmaExtensionTool.Tests/ArmaExtensionTool.Tests.csproj" />
-  <Project Path="ArmaExtensionTool/ArmaExtensionTool.csproj" />
+  <Project Path="ArmaExtension.NET.Generator/ArmaExtension.NET.Generator.csproj" />
+  <Project Path="ArmaExtension.NET.Tests/ArmaExtension.NET.Tests.csproj" />
+  <Project Path="ArmaExtension.NET/ArmaExtension.NET.csproj" />
   <Project Path="Example/Example.csproj" />
 </Solution>

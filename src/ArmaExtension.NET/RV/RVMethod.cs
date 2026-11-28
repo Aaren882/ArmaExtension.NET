@@ -1,9 +1,9 @@
 
 using System.Diagnostics;
 using System.Text;
-using ArmaExtensionTool.Helpers;
+using ArmaExtension.NET.Helpers;
 
-namespace ArmaExtensionTool.RV;
+namespace ArmaExtension.NET.RV;
 
 public readonly record struct RVMethod(RVExport RVType)
 {

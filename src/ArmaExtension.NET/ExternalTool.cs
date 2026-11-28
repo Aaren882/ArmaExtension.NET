@@ -1,8 +1,8 @@
 ﻿using System.Runtime.InteropServices;
 using System.Text;
-using ArmaExtensionTool.RV;
+using ArmaExtension.NET.RV;
 
-namespace ArmaExtensionTool;
+namespace ArmaExtension.NET;
 
 public partial class ExternalTool
 {

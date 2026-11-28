@@ -17,7 +17,7 @@
           "type": "process",
           "args": [
             "pack",
-            "${workspaceFolder}/src/ArmaExtensionTool/ArmaExtensionTool.csproj",
+            "${workspaceFolder}/src/ArmaExtension.NET/ArmaExtension.NET.csproj",
             "-c", "Release", //- Configuration
             "-o", ".",
             "-v", "detailed"
@@ -30,7 +30,7 @@
           "type": "process",
           "args": [
             "restore",
-            "${workspaceFolder}/src/ArmaExtensionTool/ArmaExtensionTool.csproj",
+            "${workspaceFolder}/src/ArmaExtension.NET/ArmaExtension.NET.csproj",
             "-v", "detailed"
           ],
           "problemMatcher": "$msCompile"
@@ -41,7 +41,7 @@
           "type": "process",
           "args": [
             "restore",
-            "${workspaceFolder}/src/ArmaExtensionTool/ArmaExtensionTool.csproj",
+            "${workspaceFolder}/src/ArmaExtension.NET/ArmaExtension.NET.csproj",
             "--no-cache",
             "-v", "detailed"
           ],
@@ -63,12 +63,12 @@
           "problemMatcher": "$msCompile"
         },
         {
-          "label": "Build ArmaExtensionTool",
+          "label": "Build ArmaExtension.NET",
           "command": "dotnet",
           "type": "process",
           "args": [
             "publish",
-            "${workspaceFolder}/src/ArmaExtensionTool/ArmaExtensionTool.csproj",
+            "${workspaceFolder}/src/ArmaExtension.NET/ArmaExtension.NET.csproj",
             "-c", "Release", //- Configuration
             "-r", "win-x64", //- RID
             "-o", ".", //- Output

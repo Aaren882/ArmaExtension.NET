@@ -1,6 +1,6 @@
-using ArmaExtensionTool.RV;
+using ArmaExtension.NET.RV;
 
-namespace ArmaExtensionTool.Service;
+namespace ArmaExtension.NET.Service;
 
 public interface IRVCallbackRegistry
 {

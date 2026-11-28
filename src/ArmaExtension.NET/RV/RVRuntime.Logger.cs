@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 
-namespace ArmaExtensionTool.RV;
+namespace ArmaExtension.NET.RV;
 
 public partial class RVRuntime
 {

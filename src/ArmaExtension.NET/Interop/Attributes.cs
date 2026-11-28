@@ -1,6 +1,6 @@
-using ArmaExtensionTool.RV;
+using ArmaExtension.NET.RV;
 
-namespace ArmaExtensionTool.Interop;
+namespace ArmaExtension.NET.Interop;
 
 [AttributeUsage(AttributeTargets.Method, AllowMultiple = false)]
 public sealed class ArmaExportAttribute(RVExport symbol) : Attribute

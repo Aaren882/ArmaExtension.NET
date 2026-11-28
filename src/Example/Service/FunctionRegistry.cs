@@ -1,6 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
-using ArmaExtensionTool.RV;
+using ArmaExtension.NET.RV;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 

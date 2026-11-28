@@ -1,4 +1,4 @@
-namespace ArmaExtensionTool.RV;
+namespace ArmaExtension.NET.RV;
 
 public enum RVExport
 {
