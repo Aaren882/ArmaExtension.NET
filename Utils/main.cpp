@@ -1,7 +1,7 @@
 #include <cstring>
 
 #include "Config.h"
-#include "header\arma.hpp"
+#include "./header/arma.hpp"
 
 void Version(char *output, unsigned int outputSize)
 {
