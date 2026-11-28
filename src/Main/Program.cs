@@ -24,7 +24,7 @@ public class Program : IRVRuntimeStarter
 
         //- Set RVRuntime Logger
         builder
-            .Services()
+            .InjectServices()
             .UseLogger(builder =>
             {
                 builder
