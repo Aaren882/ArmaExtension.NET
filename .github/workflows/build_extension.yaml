@@ -1,0 +1,64 @@
+name: Build Extension
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+env:
+  example_csproj: 'src/Example/Example.csproj'
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - RID: linux-x64
+            os: ubuntu-latest
+          - RID: win-x64
+            os: windows-latest
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+    - name: version info
+      id: get_version
+      uses: devops-actions/action-get-tag@v1.0.4
+      with:
+        strip_v: true # Optional: Remove 'v' character from version
+        default: v0.0.0
+
+    - name: Checkout Source Code
+      uses: actions/checkout@v6
+
+    - name: Set project versions
+      id: update
+      uses: vers-one/dotnet-project-version-updater@v1.8
+      with:
+        file: ${{ env.example_csproj }}
+        version: ${{ steps.get_version.outputs.tag }}
+
+    - name: Setup .NET SDK
+      uses: actions/setup-dotnet@v5.3.0
+      with:
+        dotnet-version: '10.0.x'
+
+    # Ubuntu runners already have clang and zlib, but this ensures they exist
+    - name: Install Prerequisites
+      if: ${{ matrix.os == 'ubuntu-latest' }} 
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y clang zlib1g-dev
+
+    - name: Publish Native AOT Binary
+      run: |
+        dotnet publish ${{ env.example_csproj }} -c Release -r ${{ matrix.RID }} --self-contained -p:PublishDir=../../dist
+
+    - name: Upload Build Artifact
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{ matrix.RID }}
+        path: dist
