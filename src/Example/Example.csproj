@@ -60,5 +60,5 @@
     <ProjectReference Include="..\ArmaExtension.NET\ArmaExtension.NET.csproj" />
     <ProjectReference Include="..\ArmaExtension.NET.Generator\ArmaExtension.NET.Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
   </ItemGroup>
-  <Import Project="..\ArmaExtension.NET\buildTransitive\ArmaExtension.NET.targets" />
+  <Import Project="$(MSBuildProjectDirectory)\..\ArmaExtension.NET\buildTransitive\ArmaExtension.NET.targets" />
 </Project>
