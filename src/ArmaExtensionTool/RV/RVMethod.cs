@@ -49,10 +49,10 @@ public readonly record struct RVMethod(RVExport RVType)
         return Encoding.UTF8.GetString(parser.AsSpan());
     }
     /// <summary>
-    /// Returns the function name as a read-only span of UTF8 bytes.
+    /// Returns the function name as a read-only span bytes.
     /// </summary>
-    /// <returns><see cref="ReadOnlySpan" /> representing the function name in UTF8 format instead UTF16 copied string.</returns>
-    public readonly ReadOnlySpan<byte> GetFunctionUTF8()
+    /// <returns><see cref="ReadOnlySpan" /> representing the function name in <see cref="byte"/> instead a copied string.</returns>
+    public readonly ReadOnlySpan<byte> GetFunctionBuffer()
     {
         var parser = GetInputParser();
         return parser.AsSpan();
@@ -79,17 +79,6 @@ public readonly record struct RVMethod(RVExport RVType)
 
         return new((byte**)Argv, Argc);
     }
-    /* public unsafe readonly ReadOnlySpan<byte> GetArgUTF8(int index)
-    {
-        var argSpan = GetArgsPointerSpan();
-
-        if ((uint)index >= (uint)argSpan.Length)
-            throw new ArgumentOutOfRangeException(nameof(index));
-
-        var v = (byte*)argSpan[index];
-        InputPtrParser parser = new(v);
-        return parser.AsSpan();
-    } */
 
     public void LogInformation(string message)
         => RVRuntime.LogInfo(RVRuntime.RuntimeLogger, RVType, message);
