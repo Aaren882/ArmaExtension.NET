@@ -59,7 +59,7 @@ public class DllEntry : IRVRuntimeStarter
             .ServiceProvider
             .GetRequiredService<IRVCallbackRegistry>();
 
-        return callbackRegistry.SetCallBackPtr(in method);
+        return callbackRegistry.SetCallBack(in method);
     }
     [ArmaExport(RVExport.RVExtensionContext)]
     public static RVResult RVExtensionContext(in RVMethod method)

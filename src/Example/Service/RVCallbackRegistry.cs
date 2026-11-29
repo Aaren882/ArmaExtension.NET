@@ -13,7 +13,7 @@ public class RVCallbackRegistry : IRVCallbackRegistry
         get => _CallbackRegister ?? throw new InvalidOperationException($"{nameof(RVExtensionCallback)} has not been set.");
     }
 
-    public RVResult SetCallBackPtr(in RVMethod method)
+    public RVResult SetCallBack(in RVMethod method)
     {
         CallbackRegister = Marshal.GetDelegateForFunctionPointer<RVExtensionCallback>(method.CallbackPtr);
         return method.Ok();
