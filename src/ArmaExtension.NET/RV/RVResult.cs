@@ -3,7 +3,7 @@ using Microsoft.Extensions.Logging;
 
 namespace ArmaExtension.NET.RV;
 
-public readonly record struct RVResult
+public readonly struct RVResult
 {
     public RVMethod Context { get; }
     public bool IsSuccess { get; }
