@@ -2,15 +2,17 @@ using ArmaExtension.NET.RV;
 
 namespace ArmaExtension.NET.Service;
 
-public class RVCallContextRegistry
+public interface IRVCallContextRegistry
 {
-    public RVExtensionCallContext? RVCallContext;
+    /// <summary>
+    /// Gets or sets the call context for RV interactions.
+    /// </summary>
+    RVExtensionCallContext? RVCallContext { get; set; }
 
-    public RVResult SetContext(in RVMethod method)
-    {
-        var callContextParser = method.GetCallContextParser();
-        RVCallContext = callContextParser.ParseFullContext();
-
-        return method.Ok();
-    }
+    /// <summary>
+    /// Sets the <see cref="RVCallContext"/> based on the provided method.
+    /// </summary>
+    /// <param name="method">The method whose context should be set.</param>
+    /// <returns><see cref="RVResult"/> indicating success or failure of setting the context.</returns>
+    RVResult SetContext(in RVMethod method);
 }

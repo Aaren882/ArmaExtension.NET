@@ -32,7 +32,7 @@ public readonly record struct RVMethod(RVExport RVType)
     public bool HasCallbackPtr => CallbackPtr != 0;
     public bool HasCallContext => ContextArgsPtr != 0 && ContextArgsCount > 0;
 
-    internal unsafe readonly InputPtrParser GetInputParser()
+    public unsafe readonly InputPtrParser GetInputParser()
     {
         if (!HasFunctionInput)
             throw new NullReferenceException(nameof(FunctionInput));
@@ -44,7 +44,7 @@ public readonly record struct RVMethod(RVExport RVType)
     /// </summary>
     /// <exception cref="InvalidOperationException">if the method instance does not have an output defined (OutputPtr or OutputSize is 0)</exception>
     /// <returns>A readonly OutputBuilder used to construct the output data.</returns>
-    internal unsafe readonly OutputBuilder GetOutputBuilder()
+    public unsafe readonly OutputBuilder GetOutputBuilder()
     {
         if (!HasOutput)
             throw new InvalidOperationException("Output pointer or size is null.");
@@ -52,7 +52,7 @@ public readonly record struct RVMethod(RVExport RVType)
         return new(OutputPtr, OutputSize);
     }
 
-    internal unsafe readonly CallContextParser GetCallContextParser()
+    public unsafe readonly CallContextParser GetCallContextParser()
     {
         if (!HasCallContext)
             throw new InvalidOperationException("CallContext pointer or size is null.");
