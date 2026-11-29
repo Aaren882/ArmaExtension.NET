@@ -80,6 +80,28 @@ public readonly record struct RVMethod(RVExport RVType)
         return new((byte**)Argv, Argc);
     }
 
+    /// <summary>
+    /// Attempts to parse an argument at the specified index into the type T.
+    /// </summary>
+    /// <typeparam name="T">The target type of the argument, which must implement <see cref="IParsable{T}"/>.</typeparam>
+    /// <param name="index">The zero-based index of the argument to parse.</param>
+    /// <param name="result">The parsed value, if successful.</param>
+    /// <exception cref="IndexOutOfRangeException">Throw on query index is out of range.</exception>
+    /// <returns><see cref="True"/> if the argument was successfully parsed; otherwise, <see cref="false"/>.</returns>
+    public bool TryParseArg<T>(int index, out T? result) where T : IParsable<T>
+    {
+        var argSpan = GetArgsPointerSpan();
+        if (argSpan.Length <= index)
+            throw new IndexOutOfRangeException($"Index {index} is out of range.");
+
+        InputPtrParser parser = new(argSpan[index]);
+        return T.TryParse(
+            Encoding.UTF8.GetString(parser.AsSpan()),
+            null,
+            out result
+        );
+    }
+
     public void LogInformation(string message)
         => RVRuntime.LogInfo(RVRuntime.RuntimeLogger, RVType, message);
 
