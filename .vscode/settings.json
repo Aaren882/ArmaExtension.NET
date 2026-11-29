@@ -2,7 +2,7 @@
   "cmake.sourceDirectory": "${workspaceFolder}",
   "cmake.buildDirectory": "${workspaceFolder}/.cmake",
   "csharp-dev-tools.solutionViewer.selectedWorkspaceSolutions": [
-    "src/Marshal.slnx"
+    "src/ArmaExtension.NET.slnx"
   ],
   "csharp-dev-tools.build.configuration": "Debug"
 }
