@@ -36,7 +36,6 @@ public sealed class RVRuntimeBuilder(string version)
 
         Logger = _ownedLoggerFactory.CreateLogger(nameof(RVRuntime));
 
-		// Logger = LoggerFactory.Create(configure).CreateLogger("SYSTEM");
         return this;
     }
     public RVRuntimeBuilder SetFeatureFlags(RVFeatureFlags flags)
