@@ -13,11 +13,11 @@ public unsafe readonly struct CallContextParser(nint argsPtr, int argsCount)
         ServerName,
         RemoteExecutedOwner,
     }
-    public ulong SteamId => ulong.Parse(GetContextItem(ContextItem.SteamId));
-    public string FileSource => Encoding.UTF8.GetString(GetContextItem(ContextItem.FileSource));
-    public string MissionName => Encoding.UTF8.GetString(GetContextItem(ContextItem.MissionName));
-    public string ServerName => Encoding.UTF8.GetString(GetContextItem(ContextItem.ServerName));
-    public short RemoteExecutedOwner => short.Parse(GetContextItem(ContextItem.RemoteExecutedOwner));
+    public readonly ulong SteamId => ulong.Parse(GetContextItem(ContextItem.SteamId));
+    public readonly ReadOnlySpan<byte> FileSource => GetContextItem(ContextItem.FileSource);
+    public readonly ReadOnlySpan<byte> MissionName => GetContextItem(ContextItem.MissionName);
+    public readonly ReadOnlySpan<byte> ServerName => GetContextItem(ContextItem.ServerName);
+    public readonly short RemoteExecutedOwner => short.Parse(GetContextItem(ContextItem.RemoteExecutedOwner));
 
     /// <summary>
     /// Parses a specific context item from the argument pointers.
@@ -27,8 +27,6 @@ public unsafe readonly struct CallContextParser(nint argsPtr, int argsCount)
     public readonly ReadOnlySpan<byte> GetContextItem(ContextItem contextItem)
     {
         if (argsPtr == nint.Zero) return [];
-        if (argsCount < 5)
-            throw new IndexOutOfRangeException($"Expected more than 5 arguments, but got {argsCount}.");
 
         var sourcePtr = (byte**)argsPtr;
         ReadOnlySpan<nint> sourceSpan = new(sourcePtr, argsCount);
@@ -42,14 +40,21 @@ public unsafe readonly struct CallContextParser(nint argsPtr, int argsCount)
     /// <summary>
     /// Parses all available context items into a complete <see cref="RVExtensionCallContext"/>.
     /// </summary>
+    /// <remarks>
+    /// This makes additional copied strings.
+    /// </remarks>
     /// <returns><see cref="RVExtensionCallContext"/> containing all parsed context information, or null if parsing fails or is incomplete.</returns>
     public readonly RVExtensionCallContext? ParseFullContext()
     {
+        if (argsPtr == nint.Zero) return null;
+        if (argsCount < 5)
+            throw new IndexOutOfRangeException($"Expected more than 5 arguments, but got {argsCount}.");
+
         return new(
             SteamId,
-            FileSource,
-            MissionName,
-            ServerName,
+            Encoding.UTF8.GetString(FileSource),
+            Encoding.UTF8.GetString(MissionName),
+            Encoding.UTF8.GetString(ServerName),
             RemoteExecutedOwner
         );
     }
