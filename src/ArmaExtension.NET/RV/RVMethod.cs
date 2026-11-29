@@ -17,6 +17,10 @@ public readonly record struct RVMethod(RVExport RVType)
 
     public nint CallbackPtr { get; init; } = 0;
 
+    /// <summary>
+    /// The timestamp when this method instance was created.
+    /// </summary>
+    /// <value>The starting timestamp of the method execution.</value>
     public long StartTimestamp { get; } = Stopwatch.GetTimestamp();
 
     public bool HasOutput => OutputPtr != 0 && OutputSize != 0;
@@ -31,6 +35,11 @@ public readonly record struct RVMethod(RVExport RVType)
 
         return new(FunctionInput);
     }
+    /// <summary>
+    /// Gets an OutputBuilder for this method instance.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">if the method instance does not have an output defined (OutputPtr or OutputSize is 0)</exception>
+    /// <returns>A readonly OutputBuilder used to construct the output data.</returns>
     internal unsafe readonly OutputBuilder GetOutputBuilder()
     {
         if (!HasOutput)
@@ -40,8 +49,11 @@ public readonly record struct RVMethod(RVExport RVType)
     }
 
     /// <summary>
-    /// Returns the Input function name as a copied string.
+    /// Returns the Input function name as a string.
     /// </summary>
+    /// <remarks>
+    /// This method creates a copied <see cref="string"/> in the memory.
+    /// </remarks>
     /// <returns>The Input function name.</returns>
     public string GetFunctionString()
     {
@@ -58,6 +70,13 @@ public readonly record struct RVMethod(RVExport RVType)
         return parser.AsSpan();
     }
 
+    /// <summary>
+    /// Converts the raw argument pointers into an array of string copies.
+    /// </summary>
+    /// <remarks>
+    /// This method creates a copied <see cref="string[]"/> in the memory.
+    /// </remarks>
+    /// <returns><see cref="string[]"/> where each string represents a <see cref="RVExtensionArgs"/> argument.</returns>
     public unsafe string[] GetArgStringArray()
     {
         var argSpan = GetArgsPointerSpan();
@@ -72,6 +91,10 @@ public readonly record struct RVMethod(RVExport RVType)
 
         return result;
     }
+    /// <summary>
+    /// Returns a read-only span of pointers to the arguments.
+    /// </summary>
+    /// <returns><p><see cref="nint"/> of <see cref="ReadOnlySpan"/> containing the pointers to the function arguments. Returns an empty span if no arguments are present.</p></returns>
     public unsafe readonly ReadOnlySpan<nint> GetArgsPointerSpan()
     {
         if (!HasArgsInput)
@@ -87,6 +110,9 @@ public readonly record struct RVMethod(RVExport RVType)
     /// <param name="index">The zero-based index of the argument to parse.</param>
     /// <param name="result">The parsed value, if successful.</param>
     /// <exception cref="IndexOutOfRangeException">Throw on query index is out of range.</exception>
+    /// <remarks>
+    /// This method creates a copied <see cref="string"/> to parse the <see cref="Index"/> value.
+    /// </remarks>
     /// <returns><see cref="True"/> if the argument was successfully parsed; otherwise, <see cref="false"/>.</returns>
     public bool TryParseArg<T>(int index, out T? result) where T : IParsable<T>
     {
