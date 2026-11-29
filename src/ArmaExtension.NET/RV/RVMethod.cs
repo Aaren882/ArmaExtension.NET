@@ -126,7 +126,7 @@ public readonly record struct RVMethod(RVExport RVType)
     /// This method creates a copied <see cref="string"/> to parse the <see cref="Index"/> value.
     /// </remarks>
     /// <returns><see cref="True"/> if the argument was successfully parsed; otherwise, <see cref="false"/>.</returns>
-    public bool TryParseArg<T>(int index, out T? result) where T : IParsable<T>
+    public bool TryParseArg<T>(int index, out T? result) where T : IUtf8SpanParsable<T>
     {
         var argSpan = GetArgsPointerSpan();
         if (argSpan.Length <= index)
@@ -134,7 +134,7 @@ public readonly record struct RVMethod(RVExport RVType)
 
         InputPtrParser parser = new(argSpan[index]);
         return T.TryParse(
-            Encoding.UTF8.GetString(parser.AsSpan()),
+            parser.AsSpan(),
             null,
             out result
         );
