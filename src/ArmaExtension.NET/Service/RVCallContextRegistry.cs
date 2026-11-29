@@ -5,11 +5,6 @@ namespace ArmaExtension.NET.Service;
 public interface IRVCallContextRegistry
 {
     /// <summary>
-    /// Gets or sets the call context for RV interactions.
-    /// </summary>
-    RVExtensionCallContext? RVCallContext { get; set; }
-
-    /// <summary>
     /// Sets the <see cref="RVCallContext"/> based on the provided method.
     /// </summary>
     /// <param name="method">The method whose context should be set.</param>

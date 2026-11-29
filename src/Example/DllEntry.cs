@@ -21,7 +21,7 @@ public class DllEntry : IRVRuntimeStarter
         builder.Services
             .AddSingleton<RVFeatureFlagService>()
             .AddSingleton<FunctionRegistry>() //- Custom function registry
-            .AddSingleton<IRVCallContextRegistry, RVCallContextRegistry>() //- CallContextRegistry for "RVExtensionContext"
+            .AddSingleton<RVCallContextRegistry>() //- CallContextRegistry for "RVExtensionContext"
             .AddSingleton<IRVCallbackRegistry, RVCallbackRegistry>(); //- CallbackRegistry for "RVExtensionCallback"
 
         // Setup DI
@@ -69,7 +69,7 @@ public class DllEntry : IRVRuntimeStarter
 
         var callContextRegistry = RVRuntime<DllEntry>
             .ServiceProvider
-            .GetRequiredService<IRVCallContextRegistry>();
+            .GetRequiredService<RVCallContextRegistry>();
 
         return callContextRegistry.SetContext(in method);
     }

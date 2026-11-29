@@ -5,7 +5,7 @@ namespace Example.Service;
 
 public class RVCallContextRegistry : IRVCallContextRegistry
 {
-    public RVExtensionCallContext? RVCallContext { get; set; }
+    public RVExtensionCallContext? RVCallContext;
 
     public RVResult SetContext(in RVMethod method)
     {
