@@ -2,19 +2,12 @@
 using System.Text;
 using ArmaExtension.NET.RV;
 
-namespace ArmaExtension.NET;
+namespace ArmaExtension.NET.RV;
 
-public partial class ExternalTool
+public partial class RVRuntime
 {
-    public static string VersionStr = "v1.0.0";
-    public static RVFeatureFlags RVExtensionFeatureFlags => RVFeatureFlags.None;
-    public static void SetRVExtensionFeatureFlags(RVFeatureFlags flags)
-    {
-        return;
-    }
-
-    /* [LibraryImport("Utils")]
-    private static unsafe partial void Version(byte* output, uint outputSize);
+    [LibraryImport("Utils", EntryPoint="Version")]
+    private static unsafe partial void UtilVersion(byte* output, uint outputSize);
     public static unsafe string VersionStr
     {
         get {
@@ -24,7 +17,7 @@ public partial class ExternalTool
             string utilVer;
             fixed (byte* bufferPtr = buffer)
             {
-                Version(bufferPtr, (uint)buffer.Length);
+                UtilVersion(bufferPtr, (uint)buffer.Length);
 
                 var endIndex = buffer.IndexOf((byte)0);
                 var validSpan = endIndex >= 0 ? buffer[..endIndex] : buffer;
@@ -45,5 +38,5 @@ public partial class ExternalTool
 
     [LibraryImport("Utils")]
     private static unsafe partial void* FindRVFunction(byte* name);
-    public static nint FindRVFunction(nint name) => FindRVFunction(name); */
+    public static nint FindRVFunction(nint name) => FindRVFunction(name);
 }

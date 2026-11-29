@@ -1,4 +1,3 @@
-using ArmaExtension.NET;
 using ArmaExtension.NET.RV;
 using ArmaExtension.NET.Service;
 using Microsoft.Extensions.Logging;
@@ -26,9 +25,9 @@ public class RVFeatureFlagService(
               return acc | RVFeatureFlags.None;
           });
 
-        logger.LogInformation("Current FeatureFlag: {curFlag}", ExternalTool.RVExtensionFeatureFlags);
+        logger.LogInformation("Current FeatureFlag: {curFlag}", RVRuntime.RVExtensionFeatureFlags);
 
-        ExternalTool.SetRVExtensionFeatureFlags(flags);
+        RVRuntime.SetRVExtensionFeatureFlags(flags);
         logger.LogInformation("Set FeatureFlags: {flags}", flags);
 
         //- Use RVExtensionCallBack

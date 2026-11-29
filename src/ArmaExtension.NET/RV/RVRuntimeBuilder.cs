@@ -20,10 +20,10 @@ public sealed class RVRuntimeBuilder(string version)
         Logger.LogInformation("RV Version \"{Version}\".", Version);
 
         //- Log Utility library
-        Logger.LogInformation("Utility Version \"{Version}\".", ExternalTool.VersionStr);
+        Logger.LogInformation("Utility Version \"{Version}\".", RVRuntime.VersionStr);
 
         //- Update initial FeatureFlags -//
-        ExternalTool.SetRVExtensionFeatureFlags(FeatureFlags);
+        RVRuntime.SetRVExtensionFeatureFlags(FeatureFlags);
         Logger.LogInformation("Update \"RVExtensionFeatureFlags\": {Flags}", FeatureFlags);
 
         return new(this, sp);
