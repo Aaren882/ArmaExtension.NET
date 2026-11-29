@@ -30,8 +30,7 @@ public static class LoggerBase
            })
            //- (OPTIONAL) Setup Initial RVFeatureFlags
            .SetFeatureFlags(
-               RVFeatureFlags.ArgumentNoEscapeString |
-               RVFeatureFlags.ContextArgumentsVoidPtr
+               RVFeatureFlags.ArgumentNoEscapeString
            );
 
         return builder;

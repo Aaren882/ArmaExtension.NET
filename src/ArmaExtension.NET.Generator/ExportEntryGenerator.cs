@@ -41,6 +41,11 @@ global using CallConv = System.Runtime.CompilerServices.CallConvCdecl;
             NativeReturn: "void",
             NativeParams: "nint callbackPtr",
             RVMethodInit: "CallbackPtr = callbackPtr"
+        ),
+        ["RVExtensionContext"] = new(
+            NativeReturn: "void",
+            NativeParams: "nint args, int argsCnt",
+            RVMethodInit: "ContextArgsPtr = args, ContextArgsCount = argsCnt"
         )
     };
 

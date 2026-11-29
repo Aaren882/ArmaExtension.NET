@@ -15,6 +15,9 @@ public readonly record struct RVMethod(RVExport RVType)
     public nint Argv { get; init; } = 0;
     public int Argc { get; init; } = 0;
 
+    public nint ContextArgsPtr { get; init; } = 0;
+    public int ContextArgsCount { get; init; } = 0;
+
     public nint CallbackPtr { get; init; } = 0;
 
     /// <summary>
@@ -27,6 +30,7 @@ public readonly record struct RVMethod(RVExport RVType)
     public bool HasFunctionInput => FunctionInput != 0;
     public bool HasArgsInput => Argv != 0 && Argc > 0;
     public bool HasCallbackPtr => CallbackPtr != 0;
+    public bool HasCallContext => ContextArgsPtr != 0 && ContextArgsCount > 0;
 
     internal unsafe readonly InputPtrParser GetInputParser()
     {
@@ -46,6 +50,14 @@ public readonly record struct RVMethod(RVExport RVType)
             throw new InvalidOperationException("Output pointer or size is null.");
 
         return new(OutputPtr, OutputSize);
+    }
+
+    internal unsafe readonly CallContextParser GetCallContextParser()
+    {
+        if (!HasCallContext)
+            throw new InvalidOperationException("CallContext pointer or size is null.");
+
+        return new(ContextArgsPtr, ContextArgsCount);
     }
 
     /// <summary>

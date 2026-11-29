@@ -1,6 +1,6 @@
 namespace ArmaExtension.NET.Helpers;
 
-public readonly ref struct InputPtrParser(nint InputPtr)
+public readonly struct InputPtrParser(nint InputPtr)
 {
     private unsafe readonly byte* BytePtr => (byte*)InputPtr;
     public unsafe readonly ReadOnlySpan<byte> AsSpan()

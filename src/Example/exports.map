@@ -4,6 +4,7 @@
     RVExtensionArgs;
     RVExtensionVersion;
     RVExtensionRegisterCallback;
+    RVExtensionContext;
   local:
     *;
 };

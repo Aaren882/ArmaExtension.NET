@@ -6,7 +6,8 @@ namespace Example.Service;
 
 public class RVFeatureFlagService(
     ILogger<RVFeatureFlagService> logger,
-    IRVCallbackRegistry callbackRegistry
+    IRVCallbackRegistry callbackRegistry,
+    RVCallContextRegistry callContextRegistry
 )
 {
     public RVResult SetFlags(in RVMethod method)
@@ -25,8 +26,10 @@ public class RVFeatureFlagService(
               return acc | RVFeatureFlags.None;
           });
 
-        logger.LogInformation("Current FeatureFlag: {curFlag}", RVRuntime.RVExtensionFeatureFlags);
+        //- Log CallContext Infos -//
+        logger.LogInformation("CallContext: {Context}", callContextRegistry.RVCallContext);
 
+        logger.LogInformation("Current FeatureFlag: {curFlag}", RVRuntime.RVExtensionFeatureFlags);
         RVRuntime.SetRVExtensionFeatureFlags(flags);
         logger.LogInformation("Set FeatureFlags: {flags}", flags);
 
