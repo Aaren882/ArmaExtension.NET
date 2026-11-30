@@ -1,6 +1,8 @@
 .cmake
 *.pdb
 *.nupkg
+example_x64.so
+example_x64.dll
 
 *.pbo
 .hemttout
