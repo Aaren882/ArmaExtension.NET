@@ -4,17 +4,6 @@
     <LinkLib Condition="'$(IsLinux)' == 'true'">$(MSBuildProjectDirectory)/../dist/Release/libUtils.a</LinkLib>
     <LinkLibFull Condition="'$(LinkLib)' != ''">$([System.IO.Path]::GetFullPath('$(LinkLib)'))</LinkLibFull>
   </PropertyGroup>
-  
-  <!-- <ItemGroup Condition="'$(IsWindows)' == 'true' or '$(RuntimeIdentifier)' == 'win-x64'">
-    <DirectPInvoke Include="Utils" />
-    <NativeLibrary Include="$(LinkLibFull)" />
-    <LinkerArg Include="/WHOLEARCHIVE:Utils.lib" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(IsLinux)' == 'true' or '$(RuntimeIdentifier)' == 'linux-x64'">
-    <DirectPInvoke Include="Utils" />
-    <LinkerArg Include="-L&quot;$(LinkLibFull)&quot;" />
-    <LinkerArg Include="-lUtils" />
-  </ItemGroup> -->
 
   <ItemGroup Condition="'$(IsWindows)' == 'true'">
     <DirectPInvoke Include="Utils" />
@@ -25,11 +14,11 @@
   <ItemGroup Condition="'$(IsLinux)' == 'true'">
     <DirectPInvoke Include="Utils" />
     <NativeLibrary Include="$(LinkLibFull)" />
-    <LinkerArg Include="-Wl,--whole-archive" />
+
+    <!-- Keep everything don't trim anything in "libUtils.a" and link C++ stdlib -->
+    <LinkerArg Include="-Wl,--whole-archive" /> 
     <LinkerArg Include="$(LinkLibFull)" />
     <LinkerArg Include="-Wl,--no-whole-archive" />
-    <!-- Forces dynamic symbol export so dlsym can find C++ symbols -->
-    <LinkerArg Include="-Wl,--export-dynamic" />
     <LinkerArg Include="-lstdc++" />
   </ItemGroup>
 

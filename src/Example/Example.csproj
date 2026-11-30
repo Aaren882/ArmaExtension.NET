@@ -35,6 +35,7 @@
 
   <!-- Mapping for Linux -->
   <ItemGroup Condition="'$(IsLinux)' == 'true'">
+    <!-- Make "Local" expose to "Global" so Arma can find and use the entries -->
     <LinkerArg Include="-Wl,--version-script=$(MSBuildProjectDirectory)/exports.map" />
   </ItemGroup>
   <PropertyGroup Condition="'$(IsLinux)' == 'true'">
