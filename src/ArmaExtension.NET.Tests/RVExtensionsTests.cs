@@ -28,6 +28,7 @@ public class RVExtensionsTests : IDisposable
     }
 
     [Theory]
+    [InlineData("RVExtensionFeatureFlags")]
     [InlineData("RVExtensionVersion")]
     [InlineData("RVExtension")]
     [InlineData("RVExtensionArgs")]
