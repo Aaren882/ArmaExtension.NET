@@ -24,17 +24,10 @@
 
   <ItemGroup Condition="'$(IsLinux)' == 'true'">
     <DirectPInvoke Include="Utils" />
-    <!-- <LinkerArg Include="-Wl,whole-archive &quot;$(LinkLibFull)&quot; -Wl,no-whole-archive" /> -->
-
+    <NativeLibrary Include="$(LinkLibFull)" />
     <LinkerArg Include="-Wl,--whole-archive" />
-    <!-- path/to/libUtils.a -->
     <LinkerArg Include="$(LinkLibFull)" />
-
     <LinkerArg Include="-Wl,--no-whole-archive" />
-
-    <!-- Equivalent to /MT: Statically link C++ and GCC runtimes -->
-    <LinkerArg Include="-static-libstdc++" />
-    <LinkerArg Include="-static-libgcc" />
   </ItemGroup>
 
   <!-- Link external .lib -->
