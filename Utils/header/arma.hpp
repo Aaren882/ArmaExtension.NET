@@ -28,7 +28,7 @@ extern "C"
 	const void* CALL_CONVENTION FindRVFunction(const char *name);
 
 	//- RV FeatureFlags
-	DLLEXPORT uint64_t RVExtensionFeatureFlags = 0;
+	DLLEXPORT inline uint64_t RVExtensionFeatureFlags = 0;
 	uint64_t CALL_CONVENTION GetRVExtensionFeatureFlags() {
 		return RVExtensionFeatureFlags;
 	}
