@@ -54,14 +54,19 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install -y clang zlib1g-dev
-    
-    - name: Run Unit Test
-      run: |
-        dotnet test ${{ env.test_csproj }}
 
     - name: Publish Native AOT Binary
       run: |
         dotnet publish ${{ env.example_csproj }} -c Release -r ${{ matrix.RID }} --self-contained -p:PublishDir=../../dist
+
+    - name: Copy builds to project directory
+      shell: bash
+      run: |
+        cp -a ./dist/* .
+
+    - name: Run Unit Test
+      run: |
+        dotnet test ${{ env.test_csproj }}
 
     - name: Upload Build Artifact
       uses: actions/upload-artifact@v7
