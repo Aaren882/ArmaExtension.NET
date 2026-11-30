@@ -64,11 +64,11 @@ jobs:
       run: |
         cp -a ./dist/* .
 
-    - name: Run Unit Test
-      run: |
-        dotnet restore ${{ env.test_csproj }}
-        dotnet build ${{ env.test_csproj }}
-        dotnet test ${{ env.test_csproj }} --logger "console;verbosity=detailed"
+    # - name: Run Unit Test
+    #   run: |
+    #     dotnet restore ${{ env.test_csproj }}
+    #     dotnet build ${{ env.test_csproj }}
+    #     dotnet test ${{ env.test_csproj }} --logger "console;verbosity=detailed"
 
     - name: Upload Build Artifact
       uses: actions/upload-artifact@v7

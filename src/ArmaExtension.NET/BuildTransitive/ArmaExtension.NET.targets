@@ -33,8 +33,8 @@
     <LinkerArg Include="-Wl,--no-whole-archive" />
 
     <!-- Equivalent to /MT: Statically link C++ and GCC runtimes -->
-    <!-- <LinkerArg Include="-static-libstdc++" />
-    <LinkerArg Include="-static-libgcc" /> -->
+    <LinkerArg Include="-static-libstdc++" />
+    <LinkerArg Include="-static-libgcc" />
   </ItemGroup>
 
   <!-- Link external .lib -->
