@@ -28,6 +28,9 @@
     <LinkerArg Include="-Wl,--whole-archive" />
     <LinkerArg Include="$(LinkLibFull)" />
     <LinkerArg Include="-Wl,--no-whole-archive" />
+    <!-- Forces dynamic symbol export so dlsym can find C++ symbols -->
+    <LinkerArg Include="-Wl,--export-dynamic" />
+    <LinkerArg Include="-lstdc++" />
   </ItemGroup>
 
   <!-- Link external .lib -->
