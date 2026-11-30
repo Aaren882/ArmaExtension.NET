@@ -13,8 +13,8 @@ public class RVExtensionsTests : IDisposable
         // #NOTE - "ExampleApp/Logs/..." still creates .log
         // Arma 3 naming convention: .dll on Windows, .so on Linux
         string libName = RuntimeInformation.IsOSPlatform(OSPlatform.Windows)
-            ? Path.Join(GetTestCsprojPath(), "example_x64.dll")
-            : Path.Join(GetTestCsprojPath(), "example_x64.so");
+            ? Path.Join(GetTestCsprojPath(), "..", "..", "example_x64.dll")
+            : Path.Join(GetTestCsprojPath(), "..", "..", "example_x64.so");
 
         _arma = new (libName);
     }
