@@ -11,6 +11,7 @@
     <Platforms>x64</Platforms>
     <NativeLib>Shared</NativeLib>
 
+    <!-- Linux 🐧 only takes lowercase -->
     <AssemblyName>$([System.String]::Copy('$(MSBuildProjectName)_x64').ToLower())</AssemblyName>
     <Version>26.0.0</Version>
     <DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
@@ -33,7 +34,7 @@
     <DefineConstants Condition="'$(IsLinux)' == 'true'">$(DefineConstants);LINUX</DefineConstants>
   </PropertyGroup>
 
-  <!-- Mapping for Linux -->
+  <!-- Mapping for Linux 🐧 -->
   <ItemGroup Condition="'$(IsLinux)' == 'true'">
     <!-- Make "Local" expose to "Global" so Arma can find and use the entries -->
     <LinkerArg Include="-Wl,--version-script=$(MSBuildProjectDirectory)/exports.map" />
