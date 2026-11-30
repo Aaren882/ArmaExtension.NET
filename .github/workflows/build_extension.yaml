@@ -18,10 +18,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - RID: linux-x64
-            os: ubuntu-latest
-          - RID: win-x64
-            os: windows-latest
+          - os: ubuntu-latest
+            RID: linux-x64
+            preset: linux-release
+          - os: windows-latest
+            RID: win-x64
+            preset: windows-release
 
     runs-on: ${{ matrix.os }}
 
@@ -54,7 +56,20 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install -y clang zlib1g-dev
+    
+    # C++ Static Library
+    # Required on Windows so Ninja can locate MSVC (cl.exe)
+    - name: Setup MSVC Developer Command Prompt
+      if: runner.os == 'Windows'
+      uses: ilammy/msvc-dev-cmd@v1
 
+    - name: Configure
+      run: cmake --preset ${{ matrix.preset }}
+      
+    - name: Build
+      run: cmake --build --preset ${{ matrix.preset }}
+    
+    # Compile C# AOT
     - name: Publish Native AOT Binary
       run: |
         dotnet publish ${{ env.example_csproj }} -c Release -r ${{ matrix.RID }} --self-contained -p:PublishDir=../../dist
