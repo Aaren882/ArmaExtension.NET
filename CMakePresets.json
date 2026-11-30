@@ -26,7 +26,6 @@
     {
       "name": "base",
       "hidden": true,
-      "architecture": "x64",
       "binaryDir": "${sourceDir}/.cmake/out/${presetName}",
       "cacheVariables": {
         "BUILD_SHARED_LIBS": "OFF",
@@ -46,6 +45,7 @@
     {
       "name": "windows-release",
       "inherits": "base",
+      "architecture": "x64",
       "generator": "Visual Studio 18 2026",
       "condition": {
         "type": "equals",
