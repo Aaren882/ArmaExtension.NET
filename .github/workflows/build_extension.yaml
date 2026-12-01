@@ -15,6 +15,7 @@ permissions:
   contents: write
 
 env:
+  framework_csproj: 'src/ArmaExtension.NET/ArmaExtension.NET.csproj'
   example_csproj: 'src/Example/Example.csproj'
   test_csproj: 'src/ArmaExtension.NET.Tests/ArmaExtension.NET.Tests.csproj'
 
@@ -53,7 +54,7 @@ jobs:
         id: update
         uses: vers-one/dotnet-project-version-updater@v1.8
         with:
-          file: ${{ env.example_csproj }}
+          file: ${{ env.framework_csproj }}
           version: ${{ steps.get_version.outputs.tag }}
 
       - name: Setup .NET SDK
