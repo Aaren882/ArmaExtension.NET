@@ -83,12 +83,12 @@ jobs:
       # Compile C# AOT
       - name: Publish Native AOT Binary
         run: |
-          dotnet publish ${{ env.example_csproj }} -c Release -r ${{ matrix.RID }} --self-contained -p:PublishDir=../../dist
+          dotnet publish ${{ env.example_csproj }} -c Release -r ${{ matrix.RID }} --self-contained -p:PublishDir=../../dist/${{ matrix.RID }}
 
       - name: Copy builds to project directory
         shell: bash
         run: |
-          cp -a ./dist/* .
+          cp -a ./dist/${{ matrix.RID }}/* .
 
       - name: Run Unit Test
         run: |
@@ -142,15 +142,15 @@ jobs:
       - name: Copy Extension to Addon Directory
         run: |
           # Loop through every directory (RID) inside
-          for rid_dir in dist/extension/*/; do
+          for rid_dir in dist/*/; do
 
             # Remove the trailing slash to get the clean RID name (e.g., "linux-x64")
             rid="${rid_dir%/}"
             rid="${rid##*/}"
             echo "Copying RID: $rid"
 
-            # Find and Copy *service ".dll" OR ".so" to cwd without overwriting
-            find "$rid_dir" -type f \( -name "*service_x64.dll" -o -name "*service_x64.so" \) -exec cp -v -n {} . \;
+            # Find and Copy ".dll" and ".so" to cwd without overwriting
+            find "$rid_dir" -type f \( -name "*_x64.dll" -o -name "*_x64.so" \) -exec cp -v -n {} . \;
           done
 
       # Building Addons
