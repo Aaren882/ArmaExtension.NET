@@ -63,7 +63,7 @@ jobs:
           name: artifact.${{ matrix.RID }}
           path: ${{ env.static_lib_path }}
 
-  github_release:
+  nuget_release:
     runs-on: ubuntu-latest
     needs: build
 
