@@ -13,6 +13,7 @@ permissions:
 
 env:
   framework_csproj: 'src/ArmaExtension.NET/ArmaExtension.NET.csproj'
+  cmake_preset: linux-release
       
 jobs:
   build:
@@ -47,15 +48,23 @@ jobs:
         sudo apt-get update
         sudo apt-get install -y clang zlib1g-dev
 
+    # C++ Static Library
+    - name: Configure
+      run: cmake --preset ${{ env.cmake_preset }}
+      
+    - name: Build
+      run: cmake --build --preset ${{ env.cmake_preset }}
+    
+    # Build Nuget package
     - name: Build Nuget Package
       run: dotnet pack ${{ env.framework_csproj }} -c Release -o ./.nuget -v detailed
 
+    # Push the package
     - name: NuGet login (OIDC → temp API key)
       uses: NuGet/login@v1
       id: login
       with:
         user: ${{ secrets.NUGET_USER }}
 
-    # Push the package
     - name: NuGet push
       run: dotnet nuget push ./.nuget/ArmaExtension.NET.${{steps.get_version.outputs.tag}}.nupkg --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json
