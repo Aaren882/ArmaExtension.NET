@@ -99,7 +99,7 @@ jobs:
       - name: Upload Build Artifact
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.RID }}
+          name: artifact.${{ matrix.RID }}
           path: dist
   
   github_release:
@@ -178,3 +178,9 @@ jobs:
             releases/Example-Addons.${{ env.CLEAN_VERSION }}.zip
           generate_release_notes: true
           draft: true
+      
+      - name: Delete Original Downloaded Artifacts
+        uses: geekyeggo/delete-artifact@v6
+        with:
+          name: artifact.* 
+          failOnError: false
