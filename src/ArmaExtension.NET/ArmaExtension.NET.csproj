@@ -1,13 +1,14 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFrameworks>net10.0</TargetFrameworks>
 
     <PackageId>ArmaExtension.NET</PackageId>
     <Authors>Aaren</Authors>
     <PackageDescription>A Light-weight Arma3 extension framework .NET</PackageDescription>
     <RepositoryUrl>https://github.com/Aaren882/ArmaExtension.NET</RepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
 
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -47,11 +48,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="buildTransitive\ArmaExtension.NET.targets" Pack="true" PackagePath="buildTransitive\" />
+    <None Include="BuildTransitive\ArmaExtension.NET.targets" Pack="true" PackagePath="buildTransitive\" />
 
     <None Include="$(MSBuildProjectDirectory)/../dist/release/Utils.lib" Pack="true" PackagePath="runtimes\win-x64\release\" />
     <None Include="$(MSBuildProjectDirectory)/../dist/release/libUtils.a" Pack="true" PackagePath="runtimes\linux-x64\release\" />
     <None Include="$(MSBuildProjectDirectory)/../../README.md" Pack="true" PackagePath="\"/>
+    <None Include="$(MSBuildProjectDirectory)/../../LICENSE" Pack="true" PackagePath="\"/>
   </ItemGroup>
   
   <!-- Include Generator -->
