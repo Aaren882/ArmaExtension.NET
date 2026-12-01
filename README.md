@@ -3,7 +3,7 @@
 ### This Framework provides Light-weight, Safe, Modernized Features.
 
 - Dependency Injection.
-- Out bound safe net prevents un-caught exceptions.
+- Out bound safety net prevents un-caught exceptions.
 - Customizable background Logger.
 - Minimal allocation footprints.
 
@@ -157,7 +157,7 @@ public static RVResult RVExtension(in RVMethod method)
     return method.Ok(result);
 }
 
-//- Direct Passthrough no safe net try-catch (if you prefer more manual works 💪)
+//- Direct Passthrough no safety net try-catch (if you prefer more manual works 💪)
 /* [ArmaExport(RVExport.RVExtensionArgs)]
 internal static int RVExtensionArgs(nint outputPrt, int outputSize, nint functionPtr, nint argsPrt, int argCount)
 {
