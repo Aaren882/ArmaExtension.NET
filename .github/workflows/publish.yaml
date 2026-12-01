@@ -45,24 +45,6 @@ jobs:
       - name: Checkout Source Code
         uses: actions/checkout@v6
 
-      - name: Set project versions
-        id: update
-        uses: vers-one/dotnet-project-version-updater@v1.8
-        with:
-          file: ${{ env.framework_csproj }}
-          version: ${{ steps.get_version.outputs.tag }}
-
-      - name: Setup .NET SDK
-        uses: actions/setup-dotnet@v5.3.0
-        with:
-          dotnet-version: '10.0.x'
-
-      # Ubuntu runners already have clang and zlib, but this ensures they exist
-      - name: Install Prerequisites
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y clang zlib1g-dev
-
       # C++ Static Library
       # Required on Windows so Ninja can locate MSVC (cl.exe)
       - name: Setup MSVC Developer Command Prompt
@@ -105,6 +87,25 @@ jobs:
         with:
           name: artifact.* 
           failOnError: false
+      
+      # Setup C# project
+      - name: Set project versions
+        id: update
+        uses: vers-one/dotnet-project-version-updater@v1.8
+        with:
+          file: ${{ env.framework_csproj }}
+          version: ${{ env.CLEAN_VERSION }}
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v5.3.0
+        with:
+          dotnet-version: '10.0.x'
+
+      # Ubuntu runners already have clang and zlib, but this ensures they exist
+      - name: Install Prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang zlib1g-dev
 
       # Build Nuget package
       - name: Build Nuget Package
