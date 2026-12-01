@@ -10,13 +10,26 @@
 `ArmaExtension.NET` is my personal preference how I develop Arma3 extensions.
 This tool is published under *MIT license* feel free to contribute or create your own solution.
 
+> [!NOTE]
+> This Framework compatible .NET version
+> |     .NET    | Status |
+> |-------------|---------------|
+> |   .NET9.0   | Antivirus bitDefender keep bitching me for some reasons. |
+> |   .NET10    | ✅ Works fine.  |
+> |   .NET11    | ❔ Well IDK.      |
+
 ### Compatibility:
-- ✅ **Windows** ".dll"
-- ✅ **Linus**   ".so" (🐧 it requires extra setup in your .csproj [example](src/Example/Example.csproj))
+|        OS       | File extension |
+| ------------- | ------------- |
+| ✅ **Windows** | ".dll" |
+| ✅ **Linus**   | ".so" (🐧 it requires extra setup in your .csproj [example](src/Example/Example.csproj)) |
 
 ## 🚀 Quick Start: Building and Running an Example
 
-To test the framework with the provided example, follow these steps:
+> [!TIP] 
+> Check [Latest Releae](https://github.com/Aaren882/ArmaExtension.NET/releases/latest) for the latest Example build.
+
+📫 To test the framework with the provided example, follow these steps:
 
 1.  **Prerequisites:** Ensure you have the necessary  installed.
     - `.NET10` SDK
