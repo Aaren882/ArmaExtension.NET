@@ -1,0 +1,61 @@
+name: Publish Nuget Package
+
+on:
+  push:
+    tags:
+      - 'v*.*.*' # Push events to matching v*, i.e. v20.15.10
+
+
+permissions:
+  contents: write
+  packages: write
+  id-token: write
+
+env:
+  framework_csproj: 'src/ArmaExtension.NET/ArmaExtension.NET.csproj'
+      
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: version info
+      id: get_version
+      uses: devops-actions/action-get-tag@v1.0.4
+      with:
+        strip_v: true # Optional: Remove 'v' character from version
+        default: v0.0.0
+
+    - name: Checkout Source Code
+      uses: actions/checkout@v6
+
+    - name: Set project versions
+      id: update
+      uses: vers-one/dotnet-project-version-updater@v1.8
+      with:
+        file: ${{ env.framework_csproj }}
+        version: ${{ steps.get_version.outputs.tag }}
+
+    - name: Setup .NET SDK
+      uses: actions/setup-dotnet@v5.3.0
+      with:
+        dotnet-version: '10.0.x'
+
+    # Ubuntu runners already have clang and zlib, but this ensures they exist
+    - name: Install Prerequisites
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y clang zlib1g-dev
+
+    - name: Build Nuget Package
+      run: dotnet pack ${{ env.framework_csproj }} -c Release -o ./.nuget -v detailed
+
+    - name: NuGet login (OIDC → temp API key)
+      uses: NuGet/login@v1
+      id: login
+      with:
+        user: ${{ secrets.NUGET_USER }}
+
+    # Push the package
+    - name: NuGet push
+      run: dotnet nuget push ./.nuget/ArmaExtension.NET.${{steps.get_version.outputs.tag}}.nupkg --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json
