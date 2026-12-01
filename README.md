@@ -43,11 +43,11 @@ This tool is published under *MIT license* feel free to contribute or create you
     # Build the Example
     dotnet publish src/Example/Example.csproj -c Release -r win-x64 --self-contained -p:PublishDir=../../
     ```
-4.  **Build Addon:** build with hemtt and test on Arma3:
+4.  **Build Addon:** build with hemtt and test on Arma3 🔶 **Disable BattEye**
     ```bash
     hemtt build
     ```
-5. **Try example in-game**: Disable BattEye
+5. **Try example in-game**: 
    ```sqf
    // Open a Debug Console in-game
    "example" callExtension ["SetFlags", ["ContextArgumentsVoidPtr", "ContextNoDefaultCall", "ArgumentNoEscapeString"]]; //- ["ContextArgumentsVoidPtr", "ContextNoDefaultCall", "ArgumentNoEscapeString", 0, 0]
