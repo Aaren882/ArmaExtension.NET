@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 using ArmaExtension.NET.Helpers;
 
@@ -143,9 +144,11 @@ public readonly record struct RVMethod(RVExport RVType)
         => RVRuntime.LogInfo(RVRuntime.RuntimeLogger, RVType, message);
 
     //- Results -//
+    [UnscopedRef]
     public RVResult Ok(string? output = null, int code = 0) =>
         new(this, isSuccess: true, code: code, message: output);
 
+    [UnscopedRef]
     public RVResult Fail(string error, int code = -1, Exception? ex = null) =>
         new(this, isSuccess: false, code: code, message: error, exception: ex);
 }
