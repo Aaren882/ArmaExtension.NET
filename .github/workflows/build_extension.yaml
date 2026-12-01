@@ -1,9 +1,15 @@
-name: Build Extension
+name: Build and Test Extension
 
 on:
   push:
     tags:
       - 'v*.*.*'
+
+  pull_request:
+    branches: [master]
+  merge_group:
+    types: [checks_requested]
+    branches: [master]
 
 permissions:
   contents: write
@@ -27,66 +33,148 @@ jobs:
 
     runs-on: ${{ matrix.os }}
 
+    outputs:
+      CLEAN_VERSION: ${{ steps.get_version.outputs.tag }}
+
     steps:
-    - name: version info
-      id: get_version
-      uses: devops-actions/action-get-tag@v1.0.4
-      with:
-        strip_v: true # Optional: Remove 'v' character from version
-        default: v0.0.0
+      - name: Checkout Source Code
+        uses: actions/checkout@v6
 
-    - name: Checkout Source Code
-      uses: actions/checkout@v6
+      - name: version info
+        if: startsWith(github.ref, 'refs/tags/')
+        id: get_version
+        uses: devops-actions/action-get-tag@v1.0.4
+        with:
+          strip_v: true # Optional: Remove 'v' character from version
+          default: v0.0.0
 
-    - name: Set project versions
-      id: update
-      uses: vers-one/dotnet-project-version-updater@v1.8
-      with:
-        file: ${{ env.example_csproj }}
-        version: ${{ steps.get_version.outputs.tag }}
+      - name: Set project versions
+        if: startsWith(github.ref, 'refs/tags/')
+        id: update
+        uses: vers-one/dotnet-project-version-updater@v1.8
+        with:
+          file: ${{ env.example_csproj }}
+          version: ${{ steps.get_version.outputs.tag }}
 
-    - name: Setup .NET SDK
-      uses: actions/setup-dotnet@v5.3.0
-      with:
-        dotnet-version: '10.0.x'
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v5.3.0
+        with:
+          dotnet-version: '10.0.x'
 
-    # Ubuntu runners already have clang and zlib, but this ensures they exist
-    - name: Install Prerequisites
-      if: ${{ matrix.os == 'ubuntu-latest' }} 
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y clang zlib1g-dev
-    
-    # C++ Static Library
-    # Required on Windows so Ninja can locate MSVC (cl.exe)
-    - name: Setup MSVC Developer Command Prompt
-      if: runner.os == 'Windows'
-      uses: ilammy/msvc-dev-cmd@v1
-
-    - name: Configure
-      run: cmake --preset ${{ matrix.preset }}
+      # Ubuntu runners already have clang and zlib, but this ensures they exist
+      - name: Install Prerequisites
+        if: ${{ matrix.os == 'ubuntu-latest' }} 
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang zlib1g-dev
       
-    - name: Build
-      run: cmake --build --preset ${{ matrix.preset }}
-    
-    # Compile C# AOT
-    - name: Publish Native AOT Binary
-      run: |
-        dotnet publish ${{ env.example_csproj }} -c Release -r ${{ matrix.RID }} --self-contained -p:PublishDir=../../dist
+      # C++ Static Library
+      # Required on Windows so Ninja can locate MSVC (cl.exe)
+      - name: Setup MSVC Developer Command Prompt
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
 
-    - name: Copy builds to project directory
-      shell: bash
-      run: |
-        cp -a ./dist/* .
+      - name: Configure
+        run: cmake --preset ${{ matrix.preset }}
+        
+      - name: Build
+        run: cmake --build --preset ${{ matrix.preset }}
+      
+      # Compile C# AOT
+      - name: Publish Native AOT Binary
+        run: |
+          dotnet publish ${{ env.example_csproj }} -c Release -r ${{ matrix.RID }} --self-contained -p:PublishDir=../../dist
 
-    - name: Run Unit Test
-      run: |
-        dotnet restore ${{ env.test_csproj }}
-        dotnet build ${{ env.test_csproj }}
-        dotnet test ${{ env.test_csproj }} --logger "console;verbosity=detailed"
+      - name: Copy builds to project directory
+        shell: bash
+        run: |
+          cp -a ./dist/* .
 
-    - name: Upload Build Artifact
-      uses: actions/upload-artifact@v7
-      with:
-        name: ${{ matrix.RID }}
-        path: dist
+      - name: Run Unit Test
+        run: |
+          dotnet restore ${{ env.test_csproj }}
+          dotnet build ${{ env.test_csproj }}
+          dotnet test ${{ env.test_csproj }} --logger "console;verbosity=detailed"
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.RID }}
+          path: dist
+  
+  github_release:
+    runs-on: ubuntu-latest
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+
+    env:
+      CLEAN_VERSION: ${{ needs.build.outputs.CLEAN_VERSION }}
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v6
+
+      # Get all artifacts
+      - name: Download All Artifacts
+        uses: actions/download-artifact@v7
+        with:
+          path: dist
+          pattern: artifact.*
+          merge-multiple: true
+
+      - run: ls -R dist
+
+      - name: Zip extension by RID
+        working-directory: dist
+        run: |
+          # Loop through every directory (RID) inside
+          for rid_dir in */; do
+            # Remove the trailing slash to get the clean RID name (e.g., "linux-x64")
+            rid="${rid_dir%/}"
+            
+            echo "Compressing RID: $rid"
+            
+            # Zip the directory. Output will be "extension.linux-x64.zip"
+            zip -r "extension.${rid}.zip" "$rid"
+          done
+
+      # Copy service extension
+      - name: Copy Extension to Addon Directory
+        run: |
+          # Loop through every directory (RID) inside
+          for rid_dir in dist/extension/*/; do
+
+            # Remove the trailing slash to get the clean RID name (e.g., "linux-x64")
+            rid="${rid_dir%/}"
+            rid="${rid##*/}"
+            echo "Copying RID: $rid"
+
+            # Find and Copy *service ".dll" OR ".so" to cwd without overwriting
+            find "$rid_dir" -type f \( -name "*service_x64.dll" -o -name "*service_x64.so" \) -exec cp -v -n {} . \;
+          done
+
+      # Building Addons
+      - name: Setup HEMTT
+        uses: arma-actions/hemtt@v1
+
+      - name: Run HEMTT release
+        run: hemtt release
+      
+      - working-directory: releases
+        run: |
+          mv -v aet-latest.zip Example-Addons.${{ env.CLEAN_VERSION }}.zip
+
+      - name: Publish GitHub Release
+        id: do-release
+        uses: softprops/action-gh-release@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          name: Release ${{ env.CLEAN_VERSION }}
+          tag_name: ${{ github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          files: |
+            dist/*.zip
+            releases/Example-Addons.${{ env.CLEAN_VERSION }}.zip
+          generate_release_notes: true
+          draft: true
