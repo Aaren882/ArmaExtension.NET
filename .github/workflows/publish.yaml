@@ -14,57 +14,110 @@ permissions:
 env:
   framework_csproj: 'src/ArmaExtension.NET/ArmaExtension.NET.csproj'
   cmake_preset: linux-release
+  static_lib_path: ./src/dist/release
       
 jobs:
   build:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            RID: linux-x64
+            preset: linux-release
+          - os: windows-latest
+            RID: win-x64
+            preset: windows-release
+
+    runs-on: ${{ matrix.os }}
+
+    outputs:
+      CLEAN_VERSION: ${{ steps.get_version.outputs.tag }}
 
     steps:
-    - name: version info
-      id: get_version
-      uses: devops-actions/action-get-tag@v1.0.4
-      with:
-        strip_v: true # Optional: Remove 'v' character from version
-        default: v0.0.0
+      - name: version info
+        id: get_version
+        uses: devops-actions/action-get-tag@v1.0.4
+        with:
+          strip_v: true # Optional: Remove 'v' character from version
+          default: v0.0.0
 
-    - name: Checkout Source Code
-      uses: actions/checkout@v6
+      - name: Checkout Source Code
+        uses: actions/checkout@v6
 
-    - name: Set project versions
-      id: update
-      uses: vers-one/dotnet-project-version-updater@v1.8
-      with:
-        file: ${{ env.framework_csproj }}
-        version: ${{ steps.get_version.outputs.tag }}
+      - name: Set project versions
+        id: update
+        uses: vers-one/dotnet-project-version-updater@v1.8
+        with:
+          file: ${{ env.framework_csproj }}
+          version: ${{ steps.get_version.outputs.tag }}
 
-    - name: Setup .NET SDK
-      uses: actions/setup-dotnet@v5.3.0
-      with:
-        dotnet-version: '10.0.x'
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v5.3.0
+        with:
+          dotnet-version: '10.0.x'
 
-    # Ubuntu runners already have clang and zlib, but this ensures they exist
-    - name: Install Prerequisites
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y clang zlib1g-dev
+      # Ubuntu runners already have clang and zlib, but this ensures they exist
+      - name: Install Prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang zlib1g-dev
 
-    # C++ Static Library
-    - name: Configure
-      run: cmake --preset ${{ env.cmake_preset }}
+      # C++ Static Library
+      # Required on Windows so Ninja can locate MSVC (cl.exe)
+      - name: Setup MSVC Developer Command Prompt
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Configure
+        run: cmake --preset ${{ matrix.preset }}
+        
+      - name: Build
+        run: cmake --build --preset ${{ matrix.preset }}
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: artifact.${{ matrix.RID }}
+          path: ${{ env.static_lib_path }}
+
+  github_release:
+    runs-on: ubuntu-latest
+    needs: build
+
+    env:
+      CLEAN_VERSION: ${{ needs.build.outputs.CLEAN_VERSION }}
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v6
+
+      # Get all artifacts
+      - name: Download All Artifacts
+        uses: actions/download-artifact@v7
+        with:
+          path: ${{ env.static_lib_path }}
+          pattern: artifact.*
+          merge-multiple: true
+
+      - name: Delete Original Downloaded Artifacts
+        uses: geekyeggo/delete-artifact@v6
+        with:
+          name: artifact.* 
+          failOnError: false
+
+      # Build Nuget package
+      - name: Build Nuget Package
+        run: dotnet pack ${{ env.framework_csproj }} -c Release -o ./.nuget -v detailed
+
+      # Push the package
+      - name: NuGet login (OIDC → temp API key)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      - name: NuGet push
+        run: dotnet nuget push ./.nuget/ArmaExtension.NET.${{ env.CLEAN_VERSION }}.nupkg --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json
+
       
-    - name: Build
-      run: cmake --build --preset ${{ env.cmake_preset }}
-    
-    # Build Nuget package
-    - name: Build Nuget Package
-      run: dotnet pack ${{ env.framework_csproj }} -c Release -o ./.nuget -v detailed
-
-    # Push the package
-    - name: NuGet login (OIDC → temp API key)
-      uses: NuGet/login@v1
-      id: login
-      with:
-        user: ${{ secrets.NUGET_USER }}
-
-    - name: NuGet push
-      run: dotnet nuget push ./.nuget/ArmaExtension.NET.${{steps.get_version.outputs.tag}}.nupkg --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json
