@@ -19,7 +19,7 @@
             "pack",
             "${workspaceFolder}/src/ArmaExtension.NET/ArmaExtension.NET.csproj",
             "-c", "Release", //- Configuration
-            "-o", ".",
+            "-o", "./.nuget",
             "-v", "detailed"
           ],
           "problemMatcher": "$msCompile"
