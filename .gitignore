@@ -10,3 +10,7 @@ hemtt
 hemtt.exe
 *.biprivatekey
 *.hemttprivatekey
+
+# Docs
+docs/_site/
+docs/api/

@@ -1,0 +1,51 @@
+{
+    "$schema": "https://raw.githubusercontent.com/dotnet/docfx/main/schemas/docfx.schema.json",
+    "metadata": [
+        {
+            "src": [
+                {
+                    "src": "../src/ArmaExtension.NET",
+                    "files": [
+                        "**/*.csproj"
+                    ]
+                }
+            ],
+            "dest": "api"
+        }
+    ],
+    "build": {
+        "content": [
+            {
+                "files": [
+                    "**/*.{md,yml}"
+                ],
+                "exclude": [
+                    "_site/**"
+                ]
+            }
+        ],
+        "resource": [
+            {
+                "files": [
+                    "images/**"
+                ]
+            }
+        ],
+        "output": "_site",
+        "globalMetadata": {
+            "_appName": "ArmaExtension.NET",
+            "_appTitle": "ArmaExtension.NET Documentation",
+            "_gitContribute": {
+                "repo": "https://github.com/Aaren882/ArmaExtension.NET",
+                "branch": "master"
+            },
+            "_appFaviconPath": "images/favicon.svg",
+            "_appLogoPath": "images/logo.png",
+            "_enableSearch": true,
+            "pdf": true
+        },
+        "template": [
+            "templates/material"
+        ]
+    }
+}

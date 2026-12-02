@@ -76,6 +76,17 @@
             "--self-contained"
           ],
           "problemMatcher": "$msCompile"
+        },
+        {
+          "label": "Build Docs",
+          "command": "docfx",
+          "type": "process",
+          "args": [
+            "docs/docfx.json",
+            "--serve",
+            "--verbose"
+          ],
+          "problemMatcher": "$msCompile"
         }
     ]
 }
