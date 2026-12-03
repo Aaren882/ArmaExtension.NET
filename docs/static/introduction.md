@@ -15,8 +15,12 @@ To solve these,  `ArmaExtension.NET` is my personal preference and knowledge of 
 - Safety net for un-caught exceptions.
 - and MORE.
 
- |     .NET    | Status |
- |-------------|---------------|
+> [!TIP]
+> - Download on Nuget: https://www.nuget.org/packages/ArmaExtension.NET/
+> - GitHub: https://github.com/Aaren882/ArmaExtension.NET
+
+|     .NET    | Status |
+|-------------|---------------|
 |   .NET9.0   | Antivirus bitDefender keep bitching me for some reasons. |
 |   .NET10    | ✅ Works fine.  |
 |   .NET11    | ❔ Well IDK.      |
