@@ -45,6 +45,8 @@
             "pdf": true
         },
         "template": [
+            "default",
+            "modern",
             "templates/material"
         ]
     }

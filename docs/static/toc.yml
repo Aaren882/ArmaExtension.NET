@@ -2,3 +2,5 @@
   href: introduction.md
 - name: Getting Started
   href: quick-start.md
+- name: Developing a New Extension
+  href: developing-a-new-extension.md
