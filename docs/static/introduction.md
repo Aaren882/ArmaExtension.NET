@@ -30,7 +30,7 @@ To solve these,  `ArmaExtension.NET` is my personal preference and knowledge of 
 |        OS       | File extension |
 | ------------- | ------------- |
 | ✅ **Windows** | ".dll" |
-| ✅ **Linus**   | ".so" (🐧 it requires extra setup in your .csproj [example](src/Example/Example.csproj)) |
+| ✅ **Linus**   | ".so" (🐧 it requires extra setup in your .csproj [example](https://github.com/Aaren882/ArmaExtension.NET/blob/master/src/Example/Example.csproj)) |
 | ❔ **MAC**     | STOP PLAYING ON YOUR JOB. |
 
 ## 👀 Peeking Example :
