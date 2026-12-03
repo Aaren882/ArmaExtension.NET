@@ -82,7 +82,9 @@ jobs:
         run: dotnet tool install -g docfx
 
       - name: Build docs
-        run: docfx build docs/docfx.json
+        run: |
+          docfx metadata docs/docfx.json
+          docfx build docs/docfx.json
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
