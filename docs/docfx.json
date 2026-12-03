@@ -39,7 +39,7 @@
                 "repo": "https://github.com/Aaren882/ArmaExtension.NET",
                 "branch": "master"
             },
-            "_appFaviconPath": "images/favicon.svg",
+            "_appFaviconPath": "images/logo.png",
             "_appLogoPath": "images/logo.png",
             "_enableSearch": true,
             "pdf": true
