@@ -1,4 +1,4 @@
-# 🛠️ Developing a New Extension:
+# 🛠️ Developing a New Extension
 
 Creating a custom extension involves four main stages, defining the lifecycle from configuration to runtime export.
 

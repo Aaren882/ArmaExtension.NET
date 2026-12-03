@@ -31,6 +31,9 @@
                 ]
             }
         ],
+        "postProcessors": [
+            "ExtractSearchIndex"
+        ],
         "output": "_site",
         "globalMetadata": {
             "_appName": "ArmaExtension.NET",

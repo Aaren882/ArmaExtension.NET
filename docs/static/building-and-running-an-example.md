@@ -31,5 +31,5 @@
 
 The primary integration points for a new extension are defined in `Example/DllEntry.cs` (the entry point) and `Example/Configure.cs` (the service setup).
 
-### Logging Example: (Can be found at `ExampleApp/log/...` of `arma3_x64.exe` directory)
+### 🧾 Logging Example: (Can be found at `ExampleApp/log/...` of `arma3_x64.exe` directory)
 <img width="866" height="342" alt="Logging example" src="https://github.com/user-attachments/assets/4c064ef5-9beb-4d9b-aaa1-f64f00d918cd" />
