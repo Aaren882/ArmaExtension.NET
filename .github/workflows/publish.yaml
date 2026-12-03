@@ -9,13 +9,14 @@ on:
 permissions:
   contents: write
   packages: write
+  pages: write
   id-token: write
 
 env:
   framework_csproj: 'src/ArmaExtension.NET/ArmaExtension.NET.csproj'
   cmake_preset: linux-release
   static_lib_path: ./src/dist/release
-      
+
 jobs:
   build:
     strategy:
@@ -63,9 +64,42 @@ jobs:
           name: artifact.${{ matrix.RID }}
           path: ${{ env.static_lib_path }}
 
+  docs_build_and_deploy:
+    runs-on: ubuntu-latest
+    needs: 
+      - build
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5.3.0
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Install Docfx
+        run: dotnet tool install -g docfx
+
+      - name: Build docs
+        run: docfx build docs/docfx.json
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: "docs/_site"
+
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v5
+
   nuget_release:
     runs-on: ubuntu-latest
-    needs: build
+    needs: 
+      - build
+      - docs_build_and_deploy
 
     env:
       CLEAN_VERSION: ${{ needs.build.outputs.CLEAN_VERSION }}
@@ -125,7 +159,7 @@ jobs:
           name: artifact.${{ matrix.RID }}
           path: ${{ env.NUGET_PACKAGE }}
 
-      - name: NuGet push
-        run: dotnet nuget push ${{ env.NUGET_PACKAGE }} --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json
+      # - name: NuGet push
+      #   run: dotnet nuget push ${{ env.NUGET_PACKAGE }} --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json
 
       
