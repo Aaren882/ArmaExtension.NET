@@ -1,25 +1,49 @@
 using ArmaExtension.NET.RV;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 namespace ArmaExtension.NET;
 
+/// <summary>
+/// Defines the contract for an extension implementation that provides essential configuration
+/// and version information required to initialize the <see cref="RVRuntime"/>.
+/// </summary>
 public interface IRVRuntimeStarter
 {
-    // Lazy<RVRuntime> Runtime { get; }
     /// <summary>
-    /// Returns the version of the <see cref="RVRuntime"/> and logs the RV and Utility versions using the provided method.
+    /// <para>
+    /// Gets the version string of the runtime provided by your extension.
+    /// </para>
+    /// This string is used during the runtime initialization process.
     /// </summary>
-    /// <returns>The version string of the RV runtime.</returns>
+    /// <remarks>
+    /// <example>
+    /// <code>
+    /// //- Quick Example
+    /// public class MyNewExtensionStarter : IRVRuntimeStarter
+    /// {
+    ///     public string Version => "1.0.0";
+    ///     ...
+    /// }
+    /// </code>
+    /// </example>
+    /// </remarks>
+    /// <returns>The version string of the <see cref="RVRuntime"/>.</returns>
     string Version { get; }
 
     /// <summary>
-    /// Configures the <see cref="RVRuntimeBuilder"/> with necessary runtime settings.
+    /// Applies all necessary configuration settings, such as services and dependencies,
+    /// to the provided <see cref="RVRuntimeBuilder"/>.
     /// </summary>
-    /// <param name="builder">The <see cref="RVRuntimeBuilder"/></param>
+    /// <param name="builder">The builder instance to configure.</param>
     void Configure(RVRuntimeBuilder builder);
 }
 
+/// <summary>
+/// <para>
+/// A generic static factory for initializing and accessing the <see cref="RVRuntime"/> instance.
+/// </para>
+/// It uses an implementation of <see cref="IRVRuntimeStarter"/> to configure the runtime.
+/// </summary>
 public static class RVRuntime<TStarter> where TStarter : IRVRuntimeStarter, new()
 {
     private static readonly Lazy<RVRuntime> _runtime = new(static () =>

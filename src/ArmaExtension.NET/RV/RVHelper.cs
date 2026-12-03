@@ -1,5 +1,11 @@
 namespace ArmaExtension.NET.RV;
 
+/// <summary>
+/// <para>
+/// Defines the various export functions and lifecycle events exposed by the RV Extension to Arma 3.
+/// </para>
+/// So the frameworks knows how to export the unmanaged entry.
+/// </summary>
 public enum RVExport
 {
     /// <summary>
@@ -53,8 +59,13 @@ public readonly record struct RVExtensionCallContext(
 /// MORE --- <see href="https://community.bistudio.com/wiki/Extensions?useskin=darkvector#Callback"/>
 /// </summary>
 /// <param name="name">Make it unique name, for example the extension name, so that other modders can quickly filter out calls from own extensions.</param>
-/// <param name="function">make it name of the function the extension sends the result to. <p>(Note: The returned function is just a <c>STRING</c>! So <see href="https://community.bistudio.com/wiki/compile?useskin=darkvector">compile</see> is needed, before using <see href="https://community.bistudio.com/wiki/call?useskin=darkvector">call</see> or <see href="https://community.bistudio.com/wiki/spawn?useskin=darkvector">spawn</see>, to execute it)</p></param>
-/// <param name="data">make it the actual result. You can also format it as an array so it could be parsed by <see href="https://community.bistudio.com/wiki/parseSimpleArray?useskin=darkvector">parseSimpleArray</see>.</param>
+/// <param name="function">
+/// Make it name of the function the extension sends the result to.
+/// <para>
+/// (Note: The returned function is just a <c>STRING</c>! So <see href="https://community.bistudio.com/wiki/compile?useskin=darkvector">compile</see> is needed, before using <see href="https://community.bistudio.com/wiki/call?useskin=darkvector">call</see> or <see href="https://community.bistudio.com/wiki/spawn?useskin=darkvector">spawn</see>, to execute it)
+/// </para>
+/// </param>
+/// <param name="data">Make it the actual result. You can also format it as an array so it could be parsed by <see href="https://community.bistudio.com/wiki/parseSimpleArray?useskin=darkvector">parseSimpleArray</see>.</param>
 /// <returns>This is the number of available slots in the input buffer left for this frame after your call and can range from 99 to -1.</returns>
 public delegate int RVExtensionCallback(
     string name,
