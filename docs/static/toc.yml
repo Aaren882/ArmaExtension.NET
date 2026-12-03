@@ -1,6 +1,6 @@
 - name: Introduction
   href: introduction.md
-- name: Getting Started
-  href: quick-start.md
+- name: Building and Running an Example
+  href: building-and-running-an-example.md
 - name: Developing a New Extension
   href: developing-a-new-extension.md

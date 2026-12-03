@@ -1,7 +1,8 @@
 # 🚀 Quick Start: Building and Running an Example
 
 > [!TIP] 
-> Check [Latest Releae](https://github.com/Aaren882/ArmaExtension.NET/releases/latest) for the latest Example build.
+> Check [Latest Releae](https://github.com/Aaren882/ArmaExtension.NET/releases/latest) for the latest compiled Example build.
+> To test how it works in actions.
 
 ## 📫 To test the framework with the provided example, follow these steps:
 
