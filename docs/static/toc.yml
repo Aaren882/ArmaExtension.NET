@@ -2,3 +2,10 @@
 - href: ../index.md
 - href: building-and-running-an-example.md
 - href: developing-a-new-extension.md
+
+- name: How to Export
+- href: Export/RVExtensionVersion.md
+- href: Export/RVExtension.md
+- href: Export/RVExtensionArgs.md
+- href: Export/RVExtensionRegisterCallback.md
+- href: Export/RVExtensionContext.md

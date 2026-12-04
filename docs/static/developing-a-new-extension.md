@@ -1,5 +1,8 @@
 # 🛠️ Developing a New Extension
 
+> [!TIP]
+>  Check `"How to Export"` for more details and how it work in the background.
+
 Creating a custom extension involves four main stages, defining the lifecycle from configuration to runtime export.
 
 ### 1. Defining the Runtime Starter (`IRVRuntimeStarter`)
