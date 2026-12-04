@@ -1,0 +1,4 @@
+- name: Home
+  href: static/
+- name: Property Docs
+  href: api/

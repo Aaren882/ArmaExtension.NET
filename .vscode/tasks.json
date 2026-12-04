@@ -76,6 +76,37 @@
             "--self-contained"
           ],
           "problemMatcher": "$msCompile"
+        },
+        {
+          "label": "Serve Docs",
+          "command": "docfx",
+          "type": "process",
+          "args": [
+            "docs/docfx.json",
+            "--serve",
+            "--verbose"
+          ],
+          "problemMatcher": "$msCompile"
+        },
+        {
+          "label": "Build Docs",
+          "command": "docfx",
+          "type": "process",
+          "args": [
+            "build",
+            "docs/docfx.json"
+          ],
+          "problemMatcher": "$msCompile"
+        },
+        {
+          "label": "Metadata Docs",
+          "command": "docfx",
+          "type": "process",
+          "args": [
+            "metadata",
+            "docs/docfx.json"
+          ],
+          "problemMatcher": "$msCompile"
         }
     ]
 }

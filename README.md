@@ -10,6 +10,13 @@
 `ArmaExtension.NET` is my personal preference how I develop Arma3 extensions.
 This tool is published under *MIT license* feel free to contribute or create your own solution.
 
+### 🔗Links:
+
+- 📚 Docs: https://aaren882.github.io/ArmaExtension.NET/
+- 📦 NuGet: https://www.nuget.org/packages/ArmaExtension.NET/
+
+---
+
 > [!NOTE]
 > This Framework compatible .NET version
 > |     .NET    | Status |
@@ -22,7 +29,9 @@ This tool is published under *MIT license* feel free to contribute or create you
 |        OS       | File extension |
 | ------------- | ------------- |
 | ✅ **Windows** | ".dll" |
-| ✅ **Linus**   | ".so" (🐧 it requires extra setup in your .csproj [example](src/Example/Example.csproj)) |
+| ✅ **Linux**   | ".so" (🐧 it requires extra setup in your .csproj [example](src/Example/Example.csproj)) |
+
+---
 
 ## 🚀 Quick Start: Building and Running an Example
 
