@@ -19,7 +19,6 @@ public interface IRVCallbackRegistry
     /// <para>
     /// <example>
     /// <code>
-    ///
     /// //- Quick Example
     /// [ArmaExport(RVExport.RVExtensionRegisterCallback)]
     /// public static RVResult RVExtensionRegisterCallback(in RVMethod method)
