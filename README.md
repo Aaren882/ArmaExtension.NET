@@ -22,7 +22,7 @@ This tool is published under *MIT license* feel free to contribute or create you
 |        OS       | File extension |
 | ------------- | ------------- |
 | ✅ **Windows** | ".dll" |
-| ✅ **Linus**   | ".so" (🐧 it requires extra setup in your .csproj [example](src/Example/Example.csproj)) |
+| ✅ **Linux**   | ".so" (🐧 it requires extra setup in your .csproj [example](src/Example/Example.csproj)) |
 
 ## 🚀 Quick Start: Building and Running an Example
 
