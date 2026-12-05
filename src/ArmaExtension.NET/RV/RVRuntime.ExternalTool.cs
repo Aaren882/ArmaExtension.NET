@@ -1,4 +1,4 @@
-﻿using System.Runtime.InteropServices;
+using System.Runtime.InteropServices;
 using System.Text;
 
 namespace ArmaExtension.NET.RV;
@@ -57,4 +57,28 @@ public partial class RVRuntime
     private static unsafe partial void* FindRVFunction(byte* name);
     /// <inheritdoc cref="FindRVFunction"/>
     public static nint FindRVFunction(nint name) => FindRVFunction(name);
+
+    /// <summary>
+    /// Gets the procedure pointer for the <see href="https://community.bistudio.com/wiki/Extensions?useskin=darkvector#Context">RVExtensionRequestContext</see>.
+    /// </summary>
+    /// <returns>
+    /// <see cref="nint"/> the pointer for the "RVExtensionRequestContextProc" function in-game.<br/>
+    /// So we can request the context by invoking it.
+    /// </returns>
+    [LibraryImport("Utils")]
+    private static partial nint GetRVExtensionRequestContextProc();
+
+    /// <summary>
+    /// Invokes the RVExtensionRequestContext.
+    /// </summary>
+    /// <remarks>
+    /// <example>
+    /// <code>
+    /// //- Request Context
+    /// RVRuntime.RVExtensionRequestContext()
+    /// </code>
+    /// </example>
+    /// </remarks>
+    public static unsafe void RVExtensionRequestContext() =>
+        ((delegate* unmanaged[Cdecl]<void>)GetRVExtensionRequestContextProc())();
 }

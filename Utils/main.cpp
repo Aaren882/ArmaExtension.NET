@@ -8,6 +8,16 @@ void Version(char *output, unsigned int outputSize)
     std::strncpy(output, PROJECT_STR, outputSize - 1);
 }
 
+RVExtensionRequestContextProc *requestContext = nullptr;
+RVExtensionRequestContextProc *CALL_CONVENTION GetRVExtensionRequestContextProc()
+{
+    if (requestContext)
+        return requestContext;
+
+    requestContext = reinterpret_cast<RVExtensionRequestContextProc *>(FindRVFunction("RVExtensionRequestContext"));
+    return requestContext;
+}
+
 //--- Finds a game exported function by its name
 inline const void *FindRVFunction(const char *name)
 {
