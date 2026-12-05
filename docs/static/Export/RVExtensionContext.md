@@ -4,6 +4,10 @@
 
 [RVExtensionContext](https://community.bistudio.com/wiki/Extensions?useskin=darkvector#Context) is called before every [RVExtension](RVExtension.md)/[RVExtensionArgs](RVExtensionArgs.md) execution, providing context about where the call came from.<br/>Using [Feature Flags](https://community.bistudio.com/wiki/Extensions?useskin=darkvector#Feature_Flags) can change the number of elements passed, but it does not change their order.
 
+> [!IMPORTANT]
+> By default, it lives on stack-only.<br/>
+> You can make a copy in the heap, so you can lookup later. [[Example]](https://github.com/Aaren882/ArmaExtension.NET/blob/1a0f53cac556270978b272bf02f0600bc52cf531/src/Example/Service/RVCallContextRegistry.cs#L6-L17)
+
 > Usually you don't need this.
 > I only use `steamId`. 🙂
 
