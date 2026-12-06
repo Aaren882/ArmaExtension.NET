@@ -33,15 +33,14 @@ __declspec (dllexport) void __stdcall RVExtensionContext(const char **argv, unsi
 //- C++ struct
 struct CallContext
 {
-    //- ArmaExtension.NET can only parse these
+    //- ArmaExtension.NET can parse these
     uint64_t steamId; //- 1st argument
     std::string fileSource; //- 2nd argument
     std::string missionName; //- 3rd argument
     std::string serverName; //- 4th argument
     int16_t remoteExecutedOwner; //- 5th argument
+    std::vector<StackTraceLine> stackTrace; //- 6th argument
     
-    ///////////////////////////////////
-    //- Maybe in the future
     struct StackTraceLine
     {
         // Line number in file (before preprocessing if preprocessed with line numbers)
@@ -55,8 +54,6 @@ struct CallContext
         // Complete fileContent of the sourceFile (after preprocessing, can be combined with fileOffset to find exact location)
         std::string fileContent;
     };
-    
-    std::vector<StackTraceLine> stackTrace;
 }
 ```
 
@@ -74,6 +71,17 @@ public static RVResult RVExtensionContext(in RVMethod method)
     var callContextRegistry = RVRuntime<DllEntry>
         .ServiceProvider
         .GetRequiredService<RVCallContextRegistry>();
+        
+    //- You can also check the stack traces
+    //: Need to Enable "RVFeatureFlags.ContextArgumentsVoidPtr" to view stack traces
+    var callContextParser = method.GetCallContextParser();
+    var parsedContext = callContextParser.ParseFullContext();
+    var stackTraceLines = parsedContext?.stackTrace?.StackTraceLinesArray;
+    method.LogInformation($"\"StackTraceLinesArray\" Length: {array?.Length}");
+    foreach (var item in array!)
+    {
+        method.LogInformation($"{item}");
+    }
 
     return callContextRegistry.SetContext(in method);
 }
