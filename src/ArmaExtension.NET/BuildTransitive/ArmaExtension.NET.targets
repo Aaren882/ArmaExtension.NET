@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <LinkLib Condition="'$(IsWindows)' == 'true'">$(MSBuildProjectDirectory)/../dist/release/Utils.lib</LinkLib>
-    <LinkLib Condition="'$(IsLinux)' == 'true'">$(MSBuildProjectDirectory)/../dist/Release/libUtils.a</LinkLib>
+    <LinkLib Condition="'$(IsLinux)' == 'true'">$(MSBuildProjectDirectory)/../dist/release/libUtils.a</LinkLib>
     <LinkLibFull Condition="'$(LinkLib)' != ''">$([System.IO.Path]::GetFullPath('$(LinkLib)'))</LinkLibFull>
   </PropertyGroup>
 
@@ -13,7 +13,7 @@
 
   <ItemGroup Condition="'$(IsLinux)' == 'true'">
     <DirectPInvoke Include="Utils" />
-    <NativeLibrary Include="$(LinkLibFull)" />
+    <!-- <NativeLibrary Include="$(LinkLibFull)" /> -->
 
     <!-- Keep everything don't trim anything in "libUtils.a" and link C++ stdlib -->
     <LinkerArg Include="-Wl,--whole-archive" /> 
