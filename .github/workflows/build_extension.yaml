@@ -41,6 +41,12 @@ jobs:
       - name: Checkout Source Code
         uses: actions/checkout@v6
 
+      - name: Get latest CMake and Ninja
+        uses: lukka/get-cmake@latest
+        with:
+          cmakeVersion: latest
+          ninjaVersion: latest
+
       - name: version info
         if: startsWith(github.ref, 'refs/tags/')
         id: get_version
@@ -68,6 +74,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y clang zlib1g-dev
+          sudo apt-get install -y libicu-dev
+          sudo apt-get install -y lld
       
       # C++ Static Library
       # Required on Windows so Ninja can locate MSVC (cl.exe)
@@ -75,10 +83,10 @@ jobs:
         if: runner.os == 'Windows'
         uses: ilammy/msvc-dev-cmd@v1
 
-      - name: Configure
+      - name: CMake Configure preset
         run: cmake --preset ${{ matrix.preset }}
         
-      - name: Build
+      - name: CMake Build
         run: cmake --build --preset ${{ matrix.preset }}
       
       # Compile C# AOT
