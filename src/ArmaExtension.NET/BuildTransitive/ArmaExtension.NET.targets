@@ -13,7 +13,6 @@
 
   <ItemGroup Condition="'$(IsLinux)' == 'true'">
     <DirectPInvoke Include="Utils" />
-    <!-- <NativeLibrary Include="$(LinkLibFull)" /> -->
 
     <!-- Keep everything don't trim anything in "libUtils.a" and link C++ stdlib -->
     <LinkerArg Include="-Wl,--whole-archive" /> 
