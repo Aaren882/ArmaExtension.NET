@@ -27,6 +27,7 @@ public class RVFeatureFlagService(
           });
 
         //- Log CallContext Infos -//
+        RVRuntime.RVExtensionRequestContext(); //- Request Context
         logger.LogInformation("CallContext: {Context}", callContextRegistry.RVCallContext);
 
         logger.LogInformation("Current FeatureFlag: {curFlag}", RVRuntime.RVExtensionFeatureFlags);

@@ -92,12 +92,6 @@ public sealed unsafe class ExtensionHost : IDisposable
         }
     }
 
-    public void RegisterCallback(delegate* unmanaged[Cdecl]<byte*, byte*, byte*, int> callback)
-    {
-        if (_rvRegisterCallback != null)
-            _rvRegisterCallback(callback);
-    }
-
     public static readonly List<ArmaCallbackMessage> callbacks = [];
 
     [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]

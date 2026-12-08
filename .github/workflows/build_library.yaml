@@ -24,6 +24,12 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - name: Get latest CMake and Ninja
+        uses: lukka/get-cmake@latest
+        with:
+          cmakeVersion: latest
+          ninjaVersion: latest
+
       # Required on Windows so Ninja can locate MSVC (cl.exe)
       - name: Setup MSVC Developer Command Prompt
         if: runner.os == 'Windows'

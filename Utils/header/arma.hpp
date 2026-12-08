@@ -8,10 +8,8 @@
 
 #ifdef _WIN32
 #define DLLEXPORT __declspec (dllexport)
-#define CALL_CONVENTION
-
+#define CALL_CONVENTION __stdcall
 #else // Linux
-
 #if __GNUC__ >= 4
 #define DLLEXPORT __attribute__ ((visibility ("default")))
 #else
@@ -23,9 +21,12 @@
 
 extern "C"
 {
+    typedef void CALL_CONVENTION RVExtensionRequestContextProc();
+
 	// Tools
 	void CALL_CONVENTION Version(char* output, unsigned int outputSize);
-	const void* CALL_CONVENTION FindRVFunction(const char *name);
+	RVExtensionRequestContextProc *CALL_CONVENTION GetRVExtensionRequestContextProc();
+	inline const void* CALL_CONVENTION FindRVFunction(const char *name);
 
 	//- RV FeatureFlags
 	DLLEXPORT inline uint64_t RVExtensionFeatureFlags = 0;
