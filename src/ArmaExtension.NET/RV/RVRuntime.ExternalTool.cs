@@ -79,6 +79,11 @@ public partial class RVRuntime
     /// </code>
     /// </example>
     /// </remarks>
-    public static unsafe void RVExtensionRequestContext() =>
-        ((delegate* unmanaged[Cdecl]<void>)GetRVExtensionRequestContextProc())();
+    public static unsafe void RVExtensionRequestContext()
+    {
+        var funcPtr = GetRVExtensionRequestContextProc();
+
+        if (funcPtr == nint.Zero) return;
+        ((delegate* unmanaged[Cdecl]<void>)funcPtr)();
+    }
 }
