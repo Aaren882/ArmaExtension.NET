@@ -46,6 +46,7 @@
   <ItemGroup>
     <!-- <PackageReference Include="ArmaExtension.NET" /> -->
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
     <PackageReference Include="Microsoft.Extensions.Logging" />
     <PackageReference Include="ZLogger" />
   </ItemGroup>

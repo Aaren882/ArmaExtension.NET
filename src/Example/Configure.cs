@@ -1,5 +1,7 @@
+using System.Threading.Channels;
 using ArmaExtension.NET.RV;
 using ArmaExtension.NET.Service;
+using Example.Background;
 using Example.Service;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -44,6 +46,18 @@ public static class LoggerBase
             .AddSingleton<RVFeatureFlagService>()
             .AddSingleton<FunctionRegistry>() //- Custom function registry
             .AddSingleton<IRVCallbackRegistry, RVCallbackRegistry>(); //- CallbackRegistry for "RVExtensionCallback"
+
+        //- BackgroundService Example
+        builder.Services
+            .AddSingleton<SampleBackgroundService>() //- Sample Example
+            .AddSingleton<Channel<SampleBackgroundService.SimpleRequest>>(
+                //- Channel for Handling async Requests (max request -> 100)
+                Channel.CreateBounded<SampleBackgroundService.SimpleRequest>(100)
+            )
+            .AddSingleton<HostedServiceHandler>(); //- BackgroundService Handler
+
+        //- Add Hosted Background Service
+        builder.Services.AddHostedService<SampleBackgroundService>(); //- Add async handling background service
 
         //- Add DI Loggers
         builder.Services.AddLogging(builder =>

@@ -41,6 +41,13 @@ public class DllEntry : IRVRuntimeStarter
         if (!method.HasOutput)
             return method.Fail("Output buffer is null");
 
+        //: RVExtensionVersion only be ran once, so you can initialize your services here
+        var hostedService = RVRuntime<DllEntry>
+            .ServiceProvider
+            .GetRequiredService<HostedServiceHandler>();
+
+        hostedService.Start(); //- Start Background Services
+
         //- Print your Version
         var version = RVRuntime<DllEntry>.Version;
         return method.Ok(version);

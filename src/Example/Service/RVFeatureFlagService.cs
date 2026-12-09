@@ -1,5 +1,6 @@
 using ArmaExtension.NET.RV;
 using ArmaExtension.NET.Service;
+using Example.Background;
 using Microsoft.Extensions.Logging;
 
 namespace Example.Service;
@@ -7,7 +8,8 @@ namespace Example.Service;
 public class RVFeatureFlagService(
     ILogger<RVFeatureFlagService> logger,
     IRVCallbackRegistry callbackRegistry,
-    RVCallContextRegistry callContextRegistry
+    RVCallContextRegistry callContextRegistry,
+    SampleBackgroundService backgroundService
 )
 {
     public RVResult SetFlags(in RVMethod method)
@@ -36,6 +38,13 @@ public class RVFeatureFlagService(
 
         //- Use RVExtensionCallBack
         callbackRegistry.Callback("MyCallBack", "MyCallbackFunction", $"[{flags}]");
+
+        //- Try push request to the Background Service
+        SampleBackgroundService.SimpleRequest request = new($"#Id_{Guid.NewGuid()}");
+        if (!backgroundService.TryWrite(request))
+        {
+            logger.LogWarning("Fail to push the request. {Request}", request);
+        }
 
         return method.Ok($"{flags}");
     }
