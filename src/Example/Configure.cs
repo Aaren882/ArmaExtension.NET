@@ -50,14 +50,13 @@ public static class LoggerBase
         //- BackgroundService Example
         builder.Services
             .AddSingleton<SampleBackgroundService>() //- Sample Example
-            .AddSingleton<Channel<SampleBackgroundService.SimpleRequest>>(
-                //- Channel for Handling async Requests (max request -> 100)
-                Channel.CreateBounded<SampleBackgroundService.SimpleRequest>(100)
-            )
-            .AddSingleton<HostedServiceHandler>(); //- BackgroundService Handler
+            .AddSingleton<HostedServiceHandler>(); //- BackgroundServices Starter
 
-        //- Add Hosted Background Service
-        builder.Services.AddHostedService<SampleBackgroundService>(); //- Add async handling background service
+        //- Add Hosted Background Service (e.g. Async worker)
+        builder.Services
+            .AddHostedService<SampleBackgroundService>(sp =>
+                sp.GetRequiredService<SampleBackgroundService>()
+            );
 
         //- Add DI Loggers
         builder.Services.AddLogging(builder =>
