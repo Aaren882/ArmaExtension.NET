@@ -38,7 +38,7 @@ jobs:
     steps:
       - name: version info
         id: get_version
-        uses: devops-actions/action-get-tag@v1.0.4
+        uses: devops-actions/action-get-tag@v2.0.0
         with:
           strip_v: true # Optional: Remove 'v' character from version
           default: v0.0.0
