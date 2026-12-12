@@ -5,11 +5,16 @@ using Microsoft.Extensions.Logging;
 namespace Example.Background;
 
 public class SampleBackgroundService(
-    ILogger<SampleBackgroundService> logger,
-    Channel<SampleBackgroundService.SimpleRequest> channel
+    ILogger<SampleBackgroundService> logger
 ) : BackgroundService
 {
     public record SimpleRequest(string Id);
+    //- Channel for Handling async Requests (max request -> 100)
+    private readonly Channel<SimpleRequest> channel = Channel.CreateBounded<SimpleRequest>(
+        new BoundedChannelOptions(100)
+        {
+            SingleReader = true
+        });
 
     public bool TryWrite(SimpleRequest request)
     {
