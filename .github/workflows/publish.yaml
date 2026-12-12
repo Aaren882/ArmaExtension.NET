@@ -113,7 +113,7 @@ jobs:
 
       # Get all artifacts
       - name: Download All Artifacts
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           path: ${{ env.static_lib_path }}
           pattern: artifact.*
