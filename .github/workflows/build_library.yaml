@@ -22,7 +22,7 @@ jobs:
             preset: windows-release
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Get latest CMake and Ninja
         uses: lukka/get-cmake@latest

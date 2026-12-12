@@ -44,7 +44,7 @@ jobs:
           default: v0.0.0
 
       - name: Checkout Source Code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       # C++ Static Library
       # Required on Windows so Ninja can locate MSVC (cl.exe)
@@ -71,7 +71,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v5.3.0
@@ -109,7 +109,7 @@ jobs:
 
     steps:
       - name: Checkout Source Code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       # Get all artifacts
       - name: Download All Artifacts
