@@ -3,7 +3,7 @@
 > [!TIP]
 >  Check `"How to Export"` for more details and how it work in the background.
 
-Creating a custom extension involves four main stages, defining the lifecycle from configuration to runtime export.
+Creating a custom extension involves 2 main stages, defining the lifecycle from configuration to export the entryPoints.
 
 ### 1. Defining the Runtime Starter (`IRVRuntimeStarter`)
 The extension's entire runtime lifecycle begins by implementing `IRVRuntimeStarter` (in `RVRuntimeStarter.cs`). This interface is the contract that defines the runtime's version and, critically, provides the `Configure` method.
@@ -50,26 +50,7 @@ public class MyNewExtensionStarter : IRVRuntimeStarter
 }
 ```
 
-### 2. Setting Up Services & DI (`Configure.cs`)
-`Configure.cs` is responsible for bootstrapping the application's services. You use `RVRuntimeBuilder.InjectServices()` to register all your components (like your custom services, function registries, etc.) into the Dependency Injection (DI) container.
-
-- **Goal:** Centralize service registration and environment setup.
-
-**Implementation Focus:**
-Ensure all your custom classes and services are registered here so they are available when the extension is running.
-
-```csharp
-public static RVRuntimeBuilder InjectServices(this RVRuntimeBuilder builder)
-{
-    builder.Services
-        .AddSingleton<IMyCustomService, MyCustomService>() 
-        // ... Register other necessary services like FunctionRegistry
-        ;
-    return builder;
-}
-```
-
-### 3. Exporting Functionality (`DllEntry.cs`)
+### 2. Exporting Functionality (`DllEntry.cs`)
 `DllEntry.cs` acts as the bridge between your C# logic and the Arma host. You expose functions using the `[ArmaExport(...)]` attribute. This attribute registers your static methods with the runtime, making them callable from Arma scripts.
 
 - **Goal:** Create the interface layer visible to the Arma host.
@@ -108,9 +89,9 @@ public static RVResult RVExtension(in RVMethod method)
 }
 
 //- Direct Passthrough no safety net try-catch (if you prefer more manual works 💪)
-/* [ArmaExport(RVExport.RVExtensionArgs)]
-internal static int RVExtensionArgs(nint outputPrt, int outputSize, nint functionPtr, nint argsPrt, int argCount)
+[ArmaExport(RVExport.RVExtensionArgs)]
+public static int RVExtensionArgs(nint outputPrt, int outputSize, nint functionPtr, nint argsPrt, int argCount)
 {
     return -1;
-} */
+}
 ```

@@ -16,6 +16,17 @@ To solve these,  `ArmaExtension.NET` is my personal preference and knowledge of 
 - Safety net for un-caught exceptions.
 - and MORE.
 
+### ⚙️ Working Features:
+
+| Feature                       | Status  |
+|-------------------------------|---------|
+| `RVExtension`                 | Fully ✅ |
+| `RVExtensionArgs`             | Fully ✅ |
+| `RVExtensionContext`          | Fully ✅ |
+| `RVExtensionRegisterCallback` | Fully ✅ |
+| `RVExtensionVersion`          | Fully ✅ |
+| `RVExtensionFeatureFlags`     | Fully ✅ |
+
 ### 🚩 Compatibility:
 
 |     .NET    | Status |
