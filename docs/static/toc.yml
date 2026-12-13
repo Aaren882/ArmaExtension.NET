@@ -9,3 +9,8 @@
 - href: Export/RVExtensionArgs.md
 - href: Export/RVExtensionRegisterCallback.md
 - href: Export/RVExtensionContext.md
+
+- name: ⚙️ Utility Tools
+- href: Utils/RVExtensionFeatureFlags.md
+- href: Utils/SetRVExtensionFeatureFlags.md
+- href: Utils/RVExtensionRequestContext.md

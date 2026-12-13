@@ -55,7 +55,7 @@ What is **`ReadOnlySpan<byte>`**:
 - Buffer size/length.
 
 > [!TIP]
-> It's useful for lookup functions with `switch` or `AlternateLookup<‌ReadOnlySpan<byte>>` ,so you can fire them up very fast with no GC.
+> It's useful for lookup functions with `switch` or `AlternateLookup<‌ReadOnlySpan<byte>>` ,so you can fire up your functions very fast with no GC.
 
 * 👍 PRO: No additional GC pressure.
 * ❌ CON:
