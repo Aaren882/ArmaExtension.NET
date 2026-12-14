@@ -7,7 +7,7 @@
     <PublishAot>true</PublishAot>
     <IsAotCompatible>true</IsAotCompatible>
     <SelfContained>true</SelfContained>
-    
+
     <Platforms>x64</Platforms>
     <NativeLib>Shared</NativeLib>
 
@@ -52,6 +52,12 @@
   </ItemGroup>
 
   <!-- Local Dev Only -->
+  <PropertyGroup>
+    <LinkLib Condition="'$(IsWindows)' == 'true'">$(MSBuildProjectDirectory)/../dist/release/Utils.lib</LinkLib>
+    <LinkLib Condition="'$(IsLinux)' == 'true'">$(MSBuildProjectDirectory)/../dist/release/libUtils.a</LinkLib>
+    <LinkLibFull Condition="'$(LinkLib)' != ''">$([System.IO.Path]::GetFullPath('$(LinkLib)'))</LinkLibFull>
+  </PropertyGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\ArmaExtension.NET\ArmaExtension.NET.csproj" />
     <ProjectReference Include="..\ArmaExtension.NET.Generator\ArmaExtension.NET.Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
