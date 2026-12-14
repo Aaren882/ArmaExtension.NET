@@ -1,8 +1,8 @@
 <Project>
-  <PropertyGroup>
-    <LinkLib Condition="'$(IsWindows)' == 'true'">$(MSBuildProjectDirectory)/../dist/release/Utils.lib</LinkLib>
-    <LinkLib Condition="'$(IsLinux)' == 'true'">$(MSBuildProjectDirectory)/../dist/release/libUtils.a</LinkLib>
-    <LinkLibFull Condition="'$(LinkLib)' != ''">$([System.IO.Path]::GetFullPath('$(LinkLib)'))</LinkLibFull>
+  <PropertyGroup Condition=" '$(LinkLibFull)' == '' ">
+    <LinkLib Condition="'$(IsWindows)' == 'true'">lib/Utils.lib</LinkLib>
+    <LinkLib Condition="'$(IsLinux)' == 'true'">lib/libUtils.a</LinkLib>
+    <LinkLibFull Condition="'$(LinkLib)' != ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)/$(LinkLib)'))</LinkLibFull>
   </PropertyGroup>
 
   <ItemGroup Condition="'$(IsWindows)' == 'true'">
