@@ -1,32 +1,60 @@
 <Project>
   <PropertyGroup>
-    <LinkLib Condition="'$(IsWindows)' == 'true'">$(MSBuildProjectDirectory)/../dist/release/Utils.lib</LinkLib>
-    <LinkLib Condition="'$(IsLinux)' == 'true'">$(MSBuildProjectDirectory)/../dist/release/libUtils.a</LinkLib>
-    <LinkLibFull Condition="'$(LinkLib)' != ''">$([System.IO.Path]::GetFullPath('$(LinkLib)'))</LinkLibFull>
+    <_IsWindows>$([System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform($([System.Runtime.InteropServices.OSPlatform]::Windows)))</_IsWindows>
+    <_IsLinux>$([System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform($([System.Runtime.InteropServices.OSPlatform]::Linux)))</_IsLinux>
   </PropertyGroup>
 
-  <ItemGroup Condition="'$(IsWindows)' == 'true'">
+  <PropertyGroup Condition=" '$(LinkLibFull)' == '' And '$(NativeLib)' == 'Shared' ">
+    <LinkLib Condition="'$(_IsWindows)' == 'true'">Utils.lib</LinkLib>
+    <LinkLib Condition="'$(_IsLinux)' == 'true'">libUtils.a</LinkLib>
+    <LinkLibFull Condition="'$(LinkLib)' != ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)/lib/$(LinkLib)'))</LinkLibFull>
+    <_UseLinkLib Condition="'$(LinkLibFull)' != ''">true</_UseLinkLib>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(LinkLibFull)' == '' And '$(AsArmaConsole)' == 'true' ">
+    <LinkLib Condition="'$(_IsWindows)' == 'true'">Utils.dll</LinkLib>
+    <LinkLib Condition="'$(_IsLinux)' == 'true'">libUtils.so</LinkLib>
+    <LinkLibFull Condition="'$(LinkLib)' != ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)/lib/$(LinkLib)'))</LinkLibFull>
+    <_UseShareLib Condition="'$(LinkLibFull)' != ''">true</_UseShareLib>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(_UseShareLib)' == 'true'">
+    <None Include="$(LinkLibFull)">
+      <Link>$(LinkLib)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Visible>false</Visible>
+    </None>
+  </ItemGroup>
+
+  <Target Name="PrintConsoleBuildDetails" Condition="'$(_UseShareLib)' == 'true'" BeforeTargets="BeforeBuild">
+    <Message Importance="high" Text="================[📑 Share Library Target]==============" />
+    <Message Importance="high" Text="[📦 Link] IsWindows: $(_IsWindows), IsLinux: $(_IsLinux)" />
+    <Message Importance="high" Text="[📦 Link] Lib Full Path: $(LinkLibFull)" />
+    <Message Importance="high" Text="====================================================" />
+  </Target>
+
+  <ItemGroup Condition="'$(_IsWindows)' == 'true' And '$(_UseLinkLib)' == 'true'">
     <DirectPInvoke Include="Utils" />
     <NativeLibrary Include="$(LinkLibFull)" />
     <LinkerArg Include="/WHOLEARCHIVE:Utils.lib" />
   </ItemGroup>
 
-  <ItemGroup Condition="'$(IsLinux)' == 'true'">
+  <ItemGroup Condition="'$(_IsLinux)' == 'true' And '$(_UseLinkLib)' == 'true'">
     <DirectPInvoke Include="Utils" />
 
     <!-- Keep everything don't trim anything in "libUtils.a" and link C++ stdlib -->
-    <LinkerArg Include="-Wl,--whole-archive" /> 
+    <LinkerArg Include="-Wl,--whole-archive" />
     <LinkerArg Include="$(LinkLibFull)" />
     <LinkerArg Include="-Wl,--no-whole-archive" />
     <LinkerArg Include="-lstdc++" />
   </ItemGroup>
 
   <!-- Link external .lib -->
-  <Target Name="PrintBuildDetails" BeforeTargets="BeforeBuild">
+  <Target Name="PrintAOTBuildDetails" Condition="'$(_UseLinkLib)' == 'true'" BeforeTargets="BeforeBuild">
     <Message Importance="high" Text="================[📑 AOT Linker Target]==============" />
     <Message Importance="high" Text="[🔗 Link] RuntimeIdentifier: $(RuntimeIdentifier)" />
     <Message Importance="high" Text="[🔗 Link] Lib Full Path: $(LinkLibFull)" />
-    <Error Text="❌ Cannot find C++ static library file/directory: $(LinkLibFull)." Condition="!Exists('$(LinkLibFull)')" />
+    <Error Text="❌ Cannot find C++ static library file/directory: $(LinkLibFull)." Condition="'$(_UseLinkLib)' == 'true' And !Exists('$(LinkLibFull)')" />
     <Message Importance="high" Text="====================================================" />
   </Target>
 </Project>
