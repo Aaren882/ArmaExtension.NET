@@ -52,12 +52,16 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="BuildTransitive\ArmaExtension.NET.targets" Pack="true" PackagePath="buildTransitive\" />
+    <None Include="BuildTransitive\ArmaExtension.NET.targets" Pack="true" PackagePath="buildTransitive/" />
 
-    <None Include="$(MSBuildProjectDirectory)/../dist/release/Utils.lib" Pack="true" PackagePath="buildTransitive\lib\" />
-    <None Include="$(MSBuildProjectDirectory)/../dist/release/libUtils.a" Pack="true" PackagePath="buildTransitive\lib\" />
-    <None Include="$(MSBuildProjectDirectory)/../../README.md" Pack="true" PackagePath="\"/>
-    <None Include="$(MSBuildProjectDirectory)/../../LICENSE" Pack="true" PackagePath="\"/>
+    <None Include="$(MSBuildProjectDirectory)/../dist/release/Utils.lib" Pack="true" PackagePath="buildTransitive/lib/" />
+    <None Include="$(MSBuildProjectDirectory)/../dist/release/libUtils.a" Pack="true" PackagePath="buildTransitive/lib/" />
+
+    <None Include="$(MSBuildProjectDirectory)/../dist/release/Utils.dll" Pack="true" PackagePath="buildTransitive/lib/Utils.dll" />
+    <None Include="$(MSBuildProjectDirectory)/../dist/release/libUtils.so" Pack="true" PackagePath="buildTransitive/lib/libUtils.so" />
+    
+    <None Include="$(MSBuildProjectDirectory)/../../README.md" Pack="true" PackagePath="/"/>
+    <None Include="$(MSBuildProjectDirectory)/../../LICENSE" Pack="true" PackagePath="/"/>
   </ItemGroup>
   
   <!-- Include Generator -->
