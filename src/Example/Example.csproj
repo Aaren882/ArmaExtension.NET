@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -56,6 +56,7 @@
     <LinkLib Condition="'$(IsWindows)' == 'true'">$(MSBuildProjectDirectory)/../dist/release/Utils.lib</LinkLib>
     <LinkLib Condition="'$(IsLinux)' == 'true'">$(MSBuildProjectDirectory)/../dist/release/libUtils.a</LinkLib>
     <LinkLibFull Condition="'$(LinkLib)' != ''">$([System.IO.Path]::GetFullPath('$(LinkLib)'))</LinkLibFull>
+    <_UseLinkLib>true</_UseLinkLib>
   </PropertyGroup>
 
   <ItemGroup>
